@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export function AppMockup({ caption, children }: { caption: string; children: ReactNode }) {
   return (
-    <figure className="my-6">
+    <figure className="mockup my-6">
       <div className="flex flex-col rounded-[var(--radius-md)] overflow-hidden border border-[var(--color-border)] bg-[#0d0d0d] shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
         {/* Traffic-lights title bar */}
         <div className="flex shrink-0 items-center gap-1.5 px-3.5 py-2 bg-[#0a0a0a] border-b border-[#1a1a1a]">

@@ -1,36 +1,49 @@
-import { ProductBadge } from '@/components/product-badge';
-import { ReviewDate } from '@/components/review-date';
-import type { Tier, Product } from '@/lib/nav';
-import { TierBadge } from '@/components/tier-badge';
+import Link from 'next/link';
+import { ReviewDate } from './review-date';
+import { tierLabel, productLabel, type NavRoute } from '@/lib/nav';
+import { Browse } from './sidebar';
+import { Icon } from './icon';
 
 export function PageHeader({
-  tier,
-  product,
+  route,
   title,
   subtitle,
   lastValidated,
 }: {
-  tier: Tier;
-  product?: Product;
+  route: NavRoute;
   title: string;
-  subtitle?: string;
-  lastValidated?: string;
+  subtitle: string;
+  lastValidated: string;
 }) {
+  const { product, tier } = route;
   return (
-    <header className="mb-10 pb-8 border-b border-[var(--color-border)]">
-      <div className="flex items-center gap-3 mb-4 flex-wrap">
-        <TierBadge tier={tier} />
-        {product && product !== 'shared' && <ProductBadge product={product} />}
-        {lastValidated && <ReviewDate date={lastValidated} />}
+    <header className="chapter">
+      <div className="wrap chapter-inner">
+        <div className="chapter-intro">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Guide</Link>
+            <Icon name="right" size={14} />
+            <Browse filter={product}>{product === 'shared' ? 'Both tools' : productLabel(product)}</Browse>
+            <Icon name="right" size={14} />
+            <span>{tierLabel(tier)}</span>
+          </nav>
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
+          <ReviewDate date={lastValidated} />
+        </div>
+        <div className="stamp" aria-hidden="true">
+          <div className="postage">
+            <div className="scene">
+              <div className="postcard" />
+              <span className="sprite ember" />
+              <span className="sprite byte" />
+              <span className="stamp-caption">
+                {product === 'shared' ? 'FIELD GUIDE' : productLabel(product)}
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
-      <h1 className="font-[family-name:var(--font-display)] font-extrabold text-[clamp(2rem,4vw,2.75rem)] leading-[1.05] tracking-[-0.03em] text-white">
-        {title}
-      </h1>
-      {subtitle && (
-        <p className="mt-3 font-[family-name:var(--font-body)] text-base text-[var(--color-text-secondary)] leading-relaxed max-w-[680px]">
-          {subtitle}
-        </p>
-      )}
     </header>
   );
 }

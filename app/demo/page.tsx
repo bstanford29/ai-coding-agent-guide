@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
-import { BriefTable, PracticeFolder, ReviewPractice } from '@/components/practice';
+import { AnswerKey, PracticeFolder, ReviewPractice } from '@/components/practice';
 import { CodeBlock } from '@/components/code-block';
 import { DemoStep } from '@/components/demo-step';
 import { draftPrompt, filePrompt, inspectPrompt, editPrompt } from '@/lib/practice';
@@ -73,7 +73,7 @@ export default function Page() {
           title="Open the file, then challenge the date"
           expected="Ask whether you can announce a 15 January launch. Line [5] says the date needs approval. Only the two-office pilot was agreed."
         >
-          <BriefTable />
+          <AnswerKey />
           <p>
             Point out the missing owner and two missing dates. Narrow the window. Have someone read the last
             row. Stop here for the short version.
@@ -112,8 +112,8 @@ export default function Page() {
           expected="Cite the source of every decision is a reusable rule. A particular launch date belongs in this task."
         >
           <p>
-            Show the <Link href="/agent-files">shared project rules</Link>. Ask the group to name one
-            recurring instruction and one detail to leave out.
+            Show the <Link href="/agent-files">shared AGENTS.md</Link>. Ask the group to name one recurring
+            instruction and one detail to leave out.
           </p>
         </DemoStep>
         <DemoStep

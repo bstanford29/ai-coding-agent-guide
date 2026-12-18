@@ -3,12 +3,13 @@ import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { Callout } from '@/components/callout';
 import { CompareTable } from '@/components/compare-table';
+import { Icon } from '@/components/icon';
 import { projectRules } from '@/lib/practice';
 
 export const metadata = {
-  title: 'One set of project instructions',
+  title: 'One AGENTS.md for both tools',
   description:
-    'Put stable team rules in the project. Keep a particular meeting, client or deadline in the task. Check which instructions each tool actually reads.',
+    'Claude Code and Codex both support AGENTS.md. Write your team’s standing instructions once, then check that each tool follows them.',
 };
 
 export default function Page() {
@@ -26,53 +27,65 @@ export default function Page() {
       next={['/reference-files', 'Decide which details belong in a reference file']}
     >
       <section>
-        <h2>Check before you add a file</h2>
+        <h2>Start with one shared file</h2>
         <p>
-          Start with the project’s existing instructions. For a team using both tools, a short{' '}
-          <code>AGENTS.md</code> can now be enough. Older Claude Code versions and managed workspaces may use
-          different rules.
+          Open the top folder of the project. If it already contains <code>AGENTS.md</code>, read it before
+          proposing an edit. For a new project, put one plain-text file named <code>AGENTS.md</code> there.
+          Both tools can use that same file.
         </p>
-        <CompareTable
-          heading="Tool"
-          leftHeader="What it looks for"
-          rightHeader="How to check"
-          rows={[
-            {
-              label: 'Claude Code 2.1.277 or later',
-              left: 'By default, loads AGENTS.md when no project CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md applies in this folder or above it.',
-              right:
-                'Open /memory. Check Project instructions in /config. A managed policy, disabled integration or a Claude-only setting can change what loads.',
-            },
-            {
-              label: 'Codex',
-              left: 'Starts with personal instructions, then walks from the project root toward the working folder. At each level it uses at most one file.',
-              right:
-                'Start a fresh session in the intended folder. Check for AGENTS.override.md, which can replace AGENTS.md at that level.',
-            },
-          ]}
-        />
         <p>
-          A personal <code>~/.claude/CLAUDE.md</code> can load alongside project instructions. A project{' '}
-          <code>CLAUDE.md</code> that explicitly imports <code>@AGENTS.md</code> includes those rules. Check
-          the current setup before adding duplicate instructions.
-        </p>
-      </section>
-      <section>
-        <h2>A starter for a team that writes briefs</h2>
-        <p>
-          Adapt these four rules only if you own the project or have permission. Add the one verification
-          command people cannot infer from the folder. Keep templates and long background notes elsewhere.
+          Include the rules you would repeat on every task. Keep the people, deadlines and details of a
+          particular meeting in the prompt. Here’s a starter for a team that writes briefs.
         </p>
         <CodeBlock kind="file" title="AGENTS.md">
           {projectRules}
         </CodeBlock>
+        <p>
+          <a
+            className="starter"
+            download="AGENTS.md"
+            href={'data:text/markdown;charset=utf-8,' + encodeURIComponent(projectRules + '\n')}
+          >
+            <Icon name="download" size={17} /> Download AGENTS.md
+          </a>
+        </p>
+        <p>
+          Try it in your practice folder. Review any existing instructions with the project owner before
+          changing them.
+        </p>
         <Callout variant="warn" title="Keep secrets out">
           A Git ignore rule only controls what Git normally tracks. A tool with file access may still read
           ignored files. Never put passwords, keys or confidential examples in your instructions.
         </Callout>
       </section>
       <section>
-        <h2>Check one rule in each tool</h2>
+        <h2>Check that the file loaded</h2>
+        <CompareTable
+          heading="Tool"
+          leftHeader="Where it looks"
+          rightHeader="What to check"
+          rows={[
+            {
+              label: 'Claude Code',
+              left: 'Version 2.1.277 or later can read AGENTS.md directly. Existing Claude-specific project files or managed settings can change that default.',
+              right:
+                'In a terminal session, open /memory to check loaded files. Look for Project instructions in /config.',
+            },
+            {
+              label: 'Codex',
+              left: 'After personal instructions, Codex checks each folder from the project root to your working folder.',
+              right:
+                'Start a new session in the intended folder. An AGENTS.override.md can take priority over AGENTS.md in that folder.',
+            },
+          ]}
+        />
+        <p>
+          For help, see <Link href="/claude-md">AGENTS.md in Claude Code</Link> or{' '}
+          <Link href="/codex/agents-md">AGENTS.md in Codex</Link>.
+        </p>
+      </section>
+      <section>
+        <h2>Try the same rule in both tools</h2>
         <p>
           Start a fresh session from the same folder. Compare its explanation with the active files and
           settings. Then try a small example.
@@ -81,10 +94,6 @@ export default function Page() {
         <p>
           <strong>Expected</strong> · Rae owns the booking. The date is unknown. If a tool guesses, check the
           folder, more specific rules and active settings before adding more text.
-        </p>
-        <p>
-          See the <Link href="/claude-md">Claude example</Link> or{' '}
-          <Link href="/codex/agents-md">Codex lookup order</Link>.
         </p>
       </section>
     </Lesson>

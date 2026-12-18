@@ -28,7 +28,7 @@ export const NAV_GROUPS: NavGroup[] = [
     kicker: 'Home',
     routes: [
       { href: '/', label: 'Overview', tier: 'home', product: 'shared', status: 'live' },
-      { href: '/day-1-wins', label: 'Your first 10 minutes', tier: 'A', product: 'shared', status: 'live', subtitle: 'One brief and five work examples', keywords: 'practice meeting notes spreadsheet excel deck presentation email research prompt' },
+      { href: '/day-1-wins', label: 'Your first 10 minutes', tier: 'A', product: 'shared', status: 'live', subtitle: 'One brief and five work examples', keywords: 'practice meeting notes spreadsheets excel decks presentations email research prompts inbox follow-up' },
     ],
   },
   {
@@ -40,7 +40,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/choose', label: 'Claude Code vs Codex', tier: 'ref', product: 'shared', status: 'live', subtitle: 'Which tool, when', keywords: 'comparison which tool cowork' },
       { href: '/app-vs-cli', label: 'App vs CLI vs IDE', tier: 'ref', product: 'shared', status: 'live', subtitle: 'Desktop, editor or terminal', keywords: 'cloud local phone mobile remote control' },
       { href: '/ide-setup', label: 'IDE setup', tier: 'ref', product: 'shared', status: 'live', subtitle: 'VS Code, Cursor, JetBrains' },
-      { href: '/agent-files', label: 'Agent files', tier: 'ref', product: 'shared', status: 'live', subtitle: 'CLAUDE.md and AGENTS.md', keywords: 'project rules instructions' },
+      { href: '/agent-files', label: 'Shared AGENTS.md', tier: 'ref', product: 'shared', status: 'live', subtitle: 'One set of project rules for both tools', keywords: 'project rules instructions starter template' },
     ],
   },
   {
@@ -55,7 +55,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/desktop-app', label: 'Desktop app tour', tier: 'A', product: 'claude', status: 'live', subtitle: 'Windows, tabs, visual diffs' },
       { href: '/terminal', label: 'Terminal tour', tier: 'A', product: 'claude', status: 'live', subtitle: 'Shortcuts, menus, keys', keywords: 'cli keyboard shortcuts' },
       { href: '/claude-ide', label: 'IDE setup', tier: 'A', product: 'claude', status: 'live', subtitle: 'VS Code, forks, JetBrains' },
-      { href: '/claude-md', label: 'CLAUDE.md', tier: 'A', product: 'claude', status: 'live', subtitle: "Team rules and a worked example" },
+      { href: '/claude-md', label: 'AGENTS.md in Claude Code', tier: 'A', product: 'claude', status: 'live', subtitle: 'Check which project rules loaded', keywords: 'instructions memory claude.md' },
     ],
   },
   {
@@ -108,7 +108,7 @@ export const NAV_GROUPS: NavGroup[] = [
     kicker: 'Codex - power features',
     routes: [
       { href: '/codex/web-cloud', label: 'Web and cloud', tier: 'B', product: 'codex', status: 'live', subtitle: 'Background tasks', keywords: 'remote mobile' },
-      { href: '/codex/agents-md', label: 'AGENTS.md', tier: 'B', product: 'codex', status: 'live', subtitle: 'Project instructions' },
+      { href: '/codex/agents-md', label: 'AGENTS.md in Codex', tier: 'B', product: 'codex', status: 'live', subtitle: 'Project instructions' },
       { href: '/codex/config', label: 'Config', tier: 'B', product: 'codex', status: 'live', subtitle: 'config.toml and defaults', keywords: 'settings permissions' },
       { href: '/codex/mcp-connectors', label: 'MCP and connectors', tier: 'B', product: 'codex', status: 'live', subtitle: 'External tools' },
       { href: '/codex/git-github', label: 'Git and GitHub', tier: 'B', product: 'codex', status: 'live', subtitle: 'PRs, review, @codex' },
@@ -183,17 +183,26 @@ export function productLabel(product: Product): string {
   }
 }
 
-export function tierColor(tier: Tier): string {
-  switch (tier) {
-    case 'A':
-      return 'var(--tier-a)';
-    case 'B':
-      return 'var(--tier-b)';
-    case 'C':
-      return 'var(--tier-c)';
-    case 'ref':
-      return 'var(--tier-ref)';
-    default:
-      return 'var(--color-primary)';
-  }
+// Offer a switch only when there is a lesson about the equivalent topic.
+const related = [
+  ['/install', '/codex/install'],
+  ['/permissions', '/codex/approvals-sandbox'],
+  ['/first-session', '/codex/first-session'],
+  ['/desktop-app', '/codex/app'],
+  ['/terminal', '/codex/cli'],
+  ['/claude-ide', '/codex/ide'],
+  ['/claude-md', '/codex/agents-md'],
+  ['/skills', '/codex/skills'],
+  ['/mcp-servers', '/codex/mcp-connectors'],
+  ['/git-integration', '/codex/git-github'],
+  ['/worktrees', '/codex/worktrees'],
+  ['/subagents', '/codex/subagents'],
+  ['/automation', '/codex/automations'],
+  ['/cost-plans', '/codex/cost-plans'],
+  ['/tips-mistakes', '/codex/tips-mistakes'],
+];
+
+export function pairedLesson(path: string) {
+  const pair = related.find((paths) => paths.includes(path));
+  return pair ? routeByHref(pair[0] === path ? pair[1] : pair[0]) : undefined;
 }

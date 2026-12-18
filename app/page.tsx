@@ -1,145 +1,153 @@
 import Link from 'next/link';
-import { NAV_GROUPS } from '@/lib/nav';
-import { Badge } from '@/components/badge';
+import { ALL_ROUTES, type Product } from '@/lib/nav';
 import { Sources } from '@/components/lesson';
+import { BriefPreview } from '@/components/brief-preview';
 import { ReviewDate } from '@/components/review-date';
-import { BriefTable } from '@/components/practice';
-import { DecisionGrid } from '@/components/decision-grid';
+import { Browse } from '@/components/sidebar';
+import { Icon, type IconName } from '@/components/icon';
+
+const paths: { product: Product; title: string; description: string; topics: [string, string][] }[] = [
+  {
+    product: 'claude',
+    title: 'Claude Code',
+    description: 'Open a folder in Claude and decide which changes to approve.',
+    topics: [
+      ['Set up Claude Code', '/install'],
+      ['Check permissions', '/permissions'],
+      ['Your first session', '/first-session'],
+    ],
+  },
+  {
+    product: 'codex',
+    title: 'Codex',
+    description: 'Start in ChatGPT, pick a workspace and review the files Codex changes.',
+    topics: [
+      ['Set up Codex', '/codex/install'],
+      ['Check approvals', '/codex/approvals-sandbox'],
+      ['Your first session', '/codex/first-session'],
+    ],
+  },
+  {
+    product: 'shared',
+    title: 'Both tools',
+    description: 'Choose the right tool for a task or bring in a second opinion.',
+    topics: [
+      ['Compare the tools', '/choose'],
+      ['Share rules with AGENTS.md', '/agent-files'],
+      ['Run a two-tool demo', '/demo'],
+    ],
+  },
+];
+
+const examples: [IconName, string, string, string][] = [
+  ['docs', 'Research', 'Compare two reports that disagree.', 'research'],
+  ['slides', 'Presentations', 'Spot an unsupported claim in a slide deck.', 'presentation'],
+  ['chat', 'Meeting notes', 'Draft a follow-up without sending it.', 'follow-up'],
+  ['table', 'Spreadsheets', 'Find duplicates and reconcile the totals.', 'spreadsheet'],
+  ['mail', 'Email', 'Prioritize five messages in a fictional inbox.', 'inbox'],
+];
 
 export default function Home() {
   return (
     <>
-      <header className="mb-9">
-        <div className="flex items-center gap-3 mb-5 flex-wrap">
-          <Badge label="Claude Code" />
-          <Badge label="Codex" />
+      <section className="cover" aria-labelledby="guide-title">
+        <div className="valley" aria-hidden="true">
+          <span className="sprite ember" />
+          <span className="sprite byte" />
         </div>
-        <h1 className="font-[family-name:var(--font-display)] font-extrabold text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.04] tracking-[-0.035em] text-white">
-          Turn meeting notes into <br className="hidden lg:block" />
-          <span className="hero-text-mask">a one-page brief</span>
-        </h1>
-        <p className="mt-5 text-text-secondary text-[1.07rem] leading-relaxed max-w-[660px]">
-          Already have access? Pick either app. In about ten minutes, you’ll turn five fictional notes into a
-          file you can open and check. No coding experience or connected inbox needed.
-        </p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-7 text-sm">
-          <Link
-            href="/day-1-wins"
-            className="inline-flex items-center justify-center rounded-md px-5 py-3.5 bg-primary hover:bg-primary-light text-[#091717] font-bold gap-4"
-          >
-            Start the 10-minute exercise <span aria-hidden>→</span>
-          </Link>
-          <Link href="/install" className="guide-link">
-            Set up Claude Code
-          </Link>
-          <Link href="/codex/install" className="guide-link">
-            Set up Codex
-          </Link>
+        <div className="cover-copy">
+          <div className="cover-kicker">
+            <span />A practical guide for beginners
+            <span />
+          </div>
+          <h1 id="guide-title">
+            <span>Claude Code</span>{' '}
+            <span className="cover-second">
+              <i>&amp;</i> Codex
+            </span>
+          </h1>
+          <p>Turn five meeting notes into a one-page brief. Learn to guide either tool and check its work.</p>
+          <div className="cover-actions">
+            <Link className="action" href="/day-1-wins">
+              Start the 10-minute lesson <Icon name="arrow" size={20} />
+            </Link>
+            <BriefPreview />
+          </div>
         </div>
-      </header>
-      <section className="glass-card rounded-lg p-4 sm:p-6 mb-12">
-        <div className="flex flex-wrap gap-2 justify-between items-center">
-          <span className="eyebrow">Example result</span>
-          <span className="font-mono text-xs text-[#aaa]">brief.html</span>
-        </div>
-        <h2 className="guide-heading mt-3!">Intake form pilot</h2>
-        <p className="text-sm text-[#ccc]">The team agreed to test the new form in two offices. [1]</p>
-        <BriefTable />
-        <p className="text-sm text-[#d8d8d8] leading-relaxed">
-          <strong className="text-[var(--tier-a)]">Still open</strong> · The team discussed a 15 January
-          launch. The date needs approval. [5]
-        </p>
       </section>
-      <section className="mb-10">
-        <h2 className="guide-heading">What would you like to do next?</h2>
-        <DecisionGrid
-          items={[
-            {
-              eyebrow: 'Everyday work',
-              title: 'Try five more examples',
-              href: '/day-1-wins#examples',
-              body: 'Review a deck, check spreadsheet totals or sort a fictional inbox. Each example has a way to verify the answer.',
-            },
-            {
-              eyebrow: 'Choose a tool',
-              title: 'Claude Code or Codex?',
-              href: '/choose',
-              body: 'Pick the app that can reach the right files. Decide when a second opinion is worth the extra step.',
-            },
-            {
-              eyebrow: 'Where to work',
-              title: 'Desktop, editor, terminal or cloud?',
-              href: '/app-vs-cli',
-              body: 'Start on your computer. Learn how the working folder, approvals and remote environments differ.',
-            },
-            {
-              eyebrow: 'Teach a colleague',
-              title: 'Run the two-tool demo',
-              href: '/demo',
-              body: 'Make the brief in one app and check it in the other. Use the ten-minute version or the full half hour.',
-            },
-          ]}
-        />
-      </section>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <TrackSection title="Claude Code" groups={NAV_GROUPS.filter((g) => g.product === 'claude')} />
-        <TrackSection title="Codex" groups={NAV_GROUPS.filter((g) => g.product === 'codex')} />
-      </div>
-      <footer className="mt-10 pt-7 border-t border-border">
-        <div className="mb-4">
+      <div className="home-body wrap">
+        <section aria-labelledby="paths">
+          <div className="section-head">
+            <h2 id="paths">Choose your path</h2>
+            <Browse className="text-action">
+              All {ALL_ROUTES.length} pages <Icon name="arrow" />
+            </Browse>
+          </div>
+          <div className="tracks">
+            {paths.map(({ product, title, description, topics }) => {
+              const count = ALL_ROUTES.filter((r) => r.product === product).length;
+              return (
+                <section key={product} data-tool={product} className="track">
+                  <div className="track-title">
+                    <span className="volume" aria-hidden />
+                    <h3>{title}</h3>
+                  </div>
+                  <p>{description}</p>
+                  <ul>
+                    {topics.map(([label, href]) => (
+                      <li key={href}>
+                        <Link href={href}>
+                          {label}
+                          <Icon name="right" size={16} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Browse
+                    className="track-browse text-action"
+                    filter={product}
+                    label={'Browse ' + title + ' pages'}
+                  >
+                    Browse all {count} pages <Icon name="arrow" size={17} />
+                  </Browse>
+                </section>
+              );
+            })}
+          </div>
+        </section>
+        <section className="examples" aria-labelledby="work">
+          <div>
+            <p className="eyebrow">Practice with either tool</p>
+            <h2 id="work">Try it on everyday work</h2>
+            <p>Each example gives you sample material, a prompt to copy and a way to check the answer.</p>
+          </div>
+          <ul>
+            {examples.map(([icon, label, detail, id]) => (
+              <li key={id}>
+                <Link href={'/day-1-wins#' + id}>
+                  <Icon name={icon} size={21} />
+                  <span>
+                    <strong>{label}</strong>
+                    <small>{detail}</small>
+                  </span>
+                  <Icon name="arrow" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <div className="home-sources">
+          <Sources
+            names={[
+              'First day with Claude Code',
+              'ChatGPT desktop quickstart',
+              'Claude Code best practices',
+              'Codex best practices',
+            ]}
+          />
           <ReviewDate date="2026-12-18" />
         </div>
-        <Sources
-          names={[
-            'First day with Claude Code',
-            'ChatGPT desktop quickstart',
-            'Claude Code best practices',
-            'Codex best practices',
-          ]}
-        />
-        <Link href="/resources" className="guide-link inline-block mt-5">
-          All reference links
-        </Link>
-      </footer>
+      </div>
     </>
-  );
-}
-
-function TrackSection({ title, groups }: { title: string; groups: typeof NAV_GROUPS }) {
-  return (
-    <div>
-      <div className="flex items-baseline gap-3 mb-4 pb-2 border-b border-[var(--color-border)]">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-xl tracking-[-0.01em]">
-          {title}
-        </h2>
-        <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.1em] uppercase text-[#949494]">
-          Guide track
-        </span>
-      </div>
-      <div className="space-y-5">
-        {groups.map((group) => (
-          <div key={`${group.product}-${group.title}`}>
-            <h3 className="font-[family-name:var(--font-display)] text-xs uppercase tracking-[0.12em] text-[#a5a5a5] mb-2">
-              {group.title}
-            </h3>
-            <ul className="space-y-1">
-              {group.routes.map((route) => (
-                <li key={route.href}>
-                  <Link
-                    href={route.href}
-                    className="block rounded border border-transparent px-3 py-2 hover:border-[var(--color-border-hover)] hover:bg-[#121212] transition-colors"
-                  >
-                    <div className="font-[family-name:var(--font-body)] text-sm font-semibold text-[#ddd]">
-                      {route.label}
-                    </div>
-                    {route.subtitle && <div className="text-xs text-[#aaa] mt-0.5">{route.subtitle}</div>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }

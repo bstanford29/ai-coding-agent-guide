@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { Icon } from './icon';
+import { routeByHref } from '@/lib/nav';
 
 export interface DecisionItem {
   title: string;
@@ -6,41 +8,24 @@ export interface DecisionItem {
   body: React.ReactNode;
   href?: string;
 }
-
 export function DecisionGrid({ items }: { items: DecisionItem[] }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 my-5">
+    <div className="decisions">
       {items.map((item) => {
         const content = (
           <>
-            {item.eyebrow && (
-              <div className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.12em] uppercase text-[#96caca] mb-2">
-                {item.eyebrow}
-              </div>
-            )}
-            <h3 className="font-[family-name:var(--font-display)] font-bold text-base text-white tracking-[-0.01em]">
-              {item.title}
-            </h3>
-            <div className="mt-2 text-sm leading-relaxed text-[#bbb]">{item.body}</div>
+            {item.eyebrow && <div className="eyebrow">{item.eyebrow}</div>}
+            <h3>{item.title}</h3>
+            <div>{item.body}</div>
           </>
         );
-
-        if (item.href) {
-          return (
-            <Link
-              key={item.title}
-              href={item.href}
-              className="glass-card rounded-[var(--radius-lg)] p-5 block hover:border-[var(--color-border-hover)]"
-            >
-              {content}
-            </Link>
-          );
-        }
-
+        if (!item.href) return <div key={item.title}>{content}</div>;
+        const product = routeByHref(item.href)?.product;
         return (
-          <div key={item.title} className="glass-card rounded-[var(--radius-lg)] p-5">
+          <Link key={item.title} href={item.href} data-tool={product}>
             {content}
-          </div>
+            <Icon name="arrow" />
+          </Link>
         );
       })}
     </div>

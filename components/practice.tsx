@@ -1,34 +1,17 @@
 import Link from 'next/link';
-import { actions, draftPrompt, filePrompt, reviewPrompt } from '@/lib/practice';
+import { draftPrompt, filePrompt, reviewPrompt } from '@/lib/practice';
 import { CodeBlock } from './code-block';
 import { DocLink } from './lesson';
 import { Callout } from './callout';
+import { BriefTable } from './brief-table';
+import { BriefPreview } from './brief-preview';
 
-export function BriefTable() {
+export function AnswerKey() {
   return (
-    <div className="brief-table">
-      <table>
-        <caption>Three actions in the finished brief</caption>
-        <thead>
-          <tr>
-            <th scope="col">Action</th>
-            <th scope="col">Owner</th>
-            <th scope="col">Due</th>
-            <th scope="col">Line</th>
-          </tr>
-        </thead>
-        <tbody>
-          {actions.map((item) => (
-            <tr key={item.source}>
-              <th scope="row">{item.task}</th>
-              <td>{item.owner}</td>
-              <td>{item.due}</td>
-              <td>[{item.source}]</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <BriefTable />
+      <BriefPreview inLesson />
+    </>
   );
 }
 
@@ -39,9 +22,12 @@ export function PracticeFolder() {
         Use the account you were given. Make an empty folder named <strong>Agent practice</strong>. Open only
         that folder in one app. Leave GitHub, email and add-ons disconnected.
       </p>
-      <div className="practice-paths glass-card">
-        <div>
-          <h3>Claude Code</h3>
+      <div className="practice-paths">
+        <div data-tool="claude">
+          <h3>
+            <span className="sprite ember" aria-hidden />
+            Claude Code
+          </h3>
           <p>
             In Claude Desktop, select <strong>Code</strong>. Choose <strong>Local</strong>, then{' '}
             <strong>Open folder</strong>. Select <strong>Manual</strong> to review proposed edits.
@@ -51,8 +37,11 @@ export function PracticeFolder() {
             <DocLink name="Claude Desktop setup">Setup</DocLink>
           </p>
         </div>
-        <div>
-          <h3>Codex</h3>
+        <div data-tool="codex">
+          <h3>
+            <span className="sprite byte" aria-hidden />
+            Codex
+          </h3>
           <p>
             In ChatGPT desktop, select <strong>Codex</strong>. Choose <strong>This computer</strong> and your
             folder. Even with <strong>Ask for approval</strong>, Codex can edit files inside it without
@@ -91,12 +80,16 @@ export function Practice() {
   return (
     <>
       <section>
-        <div className="eyebrow mb-2">01 · 0 to 2 minutes</div>
+        <div className="step-time">
+          <span className="step-number">01</span> 0 to 2 minutes
+        </div>
         <h2>Open one empty folder</h2>
         <PracticeFolder />
       </section>
       <section id="draft">
-        <div className="eyebrow mb-2">02 · 2 to 4 minutes</div>
+        <div className="step-time">
+          <span className="step-number">02</span> 2 to 4 minutes
+        </div>
         <h2>Ask for a draft in the conversation</h2>
         <p>
           Copy the whole prompt. It includes the five notes. Read the reply before letting the tool create a
@@ -109,7 +102,9 @@ export function Practice() {
         </p>
       </section>
       <section id="file">
-        <div className="eyebrow mb-2">03 · 4 to 7 minutes</div>
+        <div className="step-time">
+          <span className="step-number">03</span> 4 to 7 minutes
+        </div>
         <h2>Make one file</h2>
         <p>
           Once the draft matches the notes, send this in the same conversation. Check that the active folder
@@ -122,7 +117,9 @@ export function Practice() {
         </Callout>
       </section>
       <section id="answer">
-        <div className="eyebrow mb-2">04 · 7 to 10 minutes</div>
+        <div className="step-time">
+          <span className="step-number">04</span> 7 to 10 minutes
+        </div>
         <h2>Check the actual brief</h2>
         <p>
           Find <code>brief.html</code> in the folder. Check it is the only new output. Double-click the file
@@ -139,7 +136,7 @@ export function Practice() {
             still open.” The one decision was to pilot the form in two offices [1].
           </p>
         </details>
-        <BriefTable />
+        <AnswerKey />
         <p>
           One owner and two dates are missing. If the brief invents any of them, ask for a correction and
           reopen the file. Stop if anything unrelated changed.

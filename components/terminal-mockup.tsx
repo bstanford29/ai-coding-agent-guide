@@ -8,7 +8,7 @@ export function TerminalMockup({
   children: React.ReactNode;
 }) {
   return (
-    <figure className="my-6">
+    <figure className="mockup my-6">
       <div className="rounded-[var(--radius-md)] overflow-hidden border border-[var(--color-border)] bg-[#0a0a0a] shadow-[0_4px_24px_rgba(0,0,0,0.3)]">
         {/* Title bar */}
         <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#1a1a1a] bg-[#0d0d0d]">

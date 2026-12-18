@@ -1,61 +1,41 @@
-'use client';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { TopNav } from './top-nav';
+import { LibraryProvider } from './sidebar';
+import { Icon } from './icon';
 
-import { useCallback, useEffect, useState } from 'react';
-import { TopNav } from '@/components/top-nav';
-import { Sidebar } from '@/components/sidebar';
-
-export function SiteChrome({ children }: { children: React.ReactNode }) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-
-  const close = useCallback(() => setDrawerOpen(false), []);
-  const open = useCallback(() => setDrawerOpen(true), []);
-
-  // Close drawer on Esc
-  useEffect(() => {
-    if (!drawerOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        close();
-        document.querySelector<HTMLButtonElement>('[aria-controls="mobile-navigation"]')?.focus();
-      }
-    };
-    const desktop = window.matchMedia('(min-width: 48rem)');
-    desktop.addEventListener('change', close);
-    window.addEventListener('keydown', onKey);
-    return () => {
-      desktop.removeEventListener('change', close);
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [drawerOpen, close]);
-
-  // Scroll-lock body while drawer open
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    const prev = document.body.style.overflow;
-    if (drawerOpen) document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [drawerOpen]);
-
+export function SiteChrome({ children }: { children: ReactNode }) {
   return (
-    <>
-      <TopNav isOpen={drawerOpen} onMenuClick={drawerOpen ? close : open} />
-      <Sidebar isOpen={drawerOpen} onClose={close} />
-
-      {/* Mobile backdrop */}
-      {drawerOpen && (
-        <div
-          aria-hidden
-          onClick={close}
-          className="md:hidden fixed inset-0 top-[56px] z-30 bg-black/60 backdrop-blur-sm"
-        />
-      )}
-
-      {/* Main content offset for top bar + sidebar on desktop */}
-      <main inert={drawerOpen} className="pt-[56px] md:pl-[280px] min-h-screen">
-        <div className="max-w-[880px] mx-auto px-5 md:px-10 py-10 md:py-14">{children}</div>
-      </main>
-    </>
+    <LibraryProvider>
+      <a className="skip-link" href="#content">
+        Skip to content
+      </a>
+      <TopNav />
+      <main id="content" tabIndex={-1}>{children}</main>
+      <footer className="colophon">
+        <div className="wrap">
+          <div>
+            <Link href="/" className="wordmark">
+              <span className="book-art" aria-hidden />
+              Agent Field Guide
+            </Link>
+            <p>
+              An independent guide by{' '}
+              <a href="https://brandonstanford.ai" target="_blank" rel="noopener noreferrer">
+                Brandon Stanford
+              </a>
+              .
+            </p>
+          </div>
+          <nav aria-label="More in the guide">
+            <Link href="/choose">Compare tools</Link>
+            <Link href="/demo">Teach a colleague</Link>
+            <Link href="/resources">
+              Official resources <Icon name="arrow" size={15} />
+            </Link>
+          </nav>
+        </div>
+      </footer>
+    </LibraryProvider>
   );
 }

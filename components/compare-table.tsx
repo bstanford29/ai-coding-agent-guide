@@ -17,7 +17,7 @@ export function CompareTable({
   rows: CompareRow[];
 }) {
   return (
-    <div className="comparison glass-card rounded-lg">
+    <div className="comparison">
       <table>
         <thead>
           <tr>

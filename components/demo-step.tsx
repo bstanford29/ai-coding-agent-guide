@@ -1,4 +1,5 @@
-import { CodeBlock } from '@/components/code-block';
+import { CodeBlock } from './code-block';
+import { Icon } from './icon';
 
 export function DemoStep({
   step,
@@ -18,53 +19,26 @@ export function DemoStep({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="glass-card rounded-[var(--radius-lg)] p-4 sm:p-6 my-4 relative">
-      <div className="flex items-baseline gap-3 mb-4 flex-wrap">
-        <span className="font-[family-name:var(--font-display)] font-extrabold text-2xl text-[color:var(--color-primary)]/60 w-8 shrink-0">
-          {String(step).padStart(2, '0')}
-        </span>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-[family-name:var(--font-display)] font-bold text-lg text-white leading-tight">
-            {title}
-          </h3>
-          <div className="font-[family-name:var(--font-mono)] text-[11px] tracking-[0.08em] uppercase text-[#aaa] mt-0.5">
-            {timing}
-          </div>
-        </div>
+    <div className="demo-step">
+      <div className="demo-when">
+        <span className="step-number">{String(step).padStart(2, '0')}</span>
+        <Icon name="time" size={16} />
+        {timing}
       </div>
-
-      {prompt && (
-        <div>
-          <CodeBlock title={title}>{prompt}</CodeBlock>
-        </div>
-      )}
-
+      <h3>{title}</h3>
+      {prompt && <CodeBlock title={title}>{prompt}</CodeBlock>}
+      {children && <div className="demo-child">{children}</div>}
       {expected && (
-        <div className="mt-3">
-          <div className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.1em] uppercase text-[#aaa] mb-1">
-            What to check
-          </div>
-          <div className="font-[family-name:var(--font-body)] text-sm text-[#bbb] leading-relaxed">
-            {expected}
-          </div>
+        <div className="check-example">
+          <strong>What to check</strong>
+          <div>{expected}</div>
         </div>
       )}
-
       {branch && (
-        <div className="mt-3 p-3 rounded border-l-2 border-amber-500/40 bg-amber-500/5">
-          <div className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.1em] uppercase text-amber-400 mb-1">
-            If you get stuck
-          </div>
-          <div className="font-[family-name:var(--font-body)] text-sm text-[#bbb] leading-relaxed">
-            {branch}
-          </div>
-        </div>
-      )}
-
-      {children && (
-        <div className="mt-3 font-[family-name:var(--font-body)] text-sm text-[#bbb] leading-relaxed">
-          {children}
-        </div>
+        <details>
+          <summary>If you get stuck</summary>
+          <p>{branch}</p>
+        </details>
       )}
     </div>
   );

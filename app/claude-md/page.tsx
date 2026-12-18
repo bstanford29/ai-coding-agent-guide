@@ -5,9 +5,9 @@ import { CompareTable } from '@/components/compare-table';
 import { projectRules } from '@/lib/practice';
 
 export const metadata = {
-  title: 'What belongs in CLAUDE.md?',
+  title: 'How Claude Code reads AGENTS.md',
   description:
-    'Project instructions help Claude follow rules that apply across sessions. Check whether the project already has a shared file before writing a second one.',
+    'Keep the same AGENTS.md for Claude Code and Codex. A quick check tells you whether Claude picked up your project rules.',
 };
 
 export default function Page() {
@@ -20,14 +20,13 @@ export default function Page() {
       next={['/reference-files', 'Move specialist guidance into reference files']}
     >
       <section>
-        <h2>Start with the rules that matter</h2>
+        <h2>Open the folder that contains AGENTS.md</h2>
         <p>
-          Open <code>/memory</code> in Claude Code to inspect the active instructions. Look for an existing{' '}
-          <code>AGENTS.md</code> as well as Claude-specific instructions. Read the{' '}
-          <Link href="/agent-files">shared file rules</Link> before using <code>/init</code> to generate a new
-          file.
+          Claude Code 2.1.277 and later can read <code>AGENTS.md</code> directly. Use the{' '}
+          <Link href="/agent-files">shared starter file</Link> at the top of the project. You only need to
+          maintain one copy of the rules.
         </p>
-        <CodeBlock kind="file" title="Example project rules">
+        <CodeBlock kind="file" title="AGENTS.md">
           {projectRules}
         </CodeBlock>
         <p>
@@ -37,55 +36,62 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>Which file will Claude read?</h2>
-        <CompareTable
-          heading="Situation"
-          leftHeader="Default behavior"
-          rightHeader="Check"
-          rows={[
-            {
-              label: 'Shared AGENTS.md only',
-              left: 'Claude Code 2.1.277 and later can read it directly in supported sessions.',
-              right: 'Use /memory and check Project instructions in /config.',
-            },
-            {
-              label:
-                'A project CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md in this folder or an ancestor',
-              left: 'Claude normally reads the Claude-specific instructions instead of automatically loading AGENTS.md.',
-              right:
-                'Check the entire parent path. A personal ~/.claude/CLAUDE.md does not by itself cause this switch.',
-            },
-            {
-              label: 'A file explicitly imports @AGENTS.md',
-              left: 'The import brings the referenced content into the parent instructions.',
-              right: 'Check the import actually resolves. Do not duplicate the same rules by hand.',
-            },
-            {
-              label: 'A managed or older installation',
-              left: 'Version, administrator settings and available integrations can change discovery.',
-              right:
-                'Check the version and active settings. Ask the project owner before changing shared instructions.',
-            },
-          ]}
-        />
+        <h2>Check the active instructions</h2>
+        <p>
+          Start a fresh Claude Code session. In the terminal, open <code>/memory</code> and look for the file.
+          Check <strong>Project instructions</strong> in <code>/config</code> if it’s missing. Confirm the
+          folder and version before changing anything.
+        </p>
+        <details>
+          <summary>What can prevent AGENTS.md from loading?</summary>
+          <CompareTable
+            heading="Situation"
+            leftHeader="Default behavior"
+            rightHeader="Check"
+            rows={[
+              {
+                label: 'Shared AGENTS.md only',
+                left: 'Claude Code 2.1.277 and later can read it directly in supported sessions.',
+                right: 'Use /memory and check Project instructions in /config.',
+              },
+              {
+                label:
+                  'A project CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md in this folder or an ancestor',
+                left: 'Claude normally reads the Claude-specific instructions instead of automatically loading AGENTS.md.',
+                right:
+                  'Check the entire parent path. A personal ~/.claude/CLAUDE.md does not by itself cause this switch.',
+              },
+              {
+                label: 'A file explicitly imports @AGENTS.md',
+                left: 'The import brings the referenced content into the parent instructions.',
+                right: 'Check the import actually resolves. Do not duplicate the same rules by hand.',
+              },
+              {
+                label: 'A managed or older installation',
+                left: 'Version, administrator settings and available integrations can change discovery.',
+                right:
+                  'Check the version and active settings. Ask the project owner before changing shared instructions.',
+              },
+            ]}
+          />
+        </details>
         <p>
           Explicit imports such as <code>@README.md</code> load with the importing file. Use them only for
           material needed every time. For a long manual, tell the agent when to open the relevant section.
         </p>
       </section>
       <section>
-        <h2>Two lessons from an earlier setup</h2>
+        <h2>Test a rule before trusting it</h2>
         <p>
-          Adapted from Brandon’s April 2026 guide. These are anonymized examples of working habits. Personal
-          slash commands and project names from that setup are not built-in Claude features.
+          These two rules come from an earlier version of this guide. Add only rules that suit your project.
         </p>
         <CodeBlock
           kind="example"
-          title="Historical example · adapted"
+          title="Two rules for an editing task"
         >{`Before editing, read the files you plan to change and inspect existing edits.
 Before reporting success, run the relevant check and name any missing evidence.`}</CodeBlock>
         <p>
-          The first rule prevents guesses about an unfamiliar file. The second makes “done” observable. For a
+          The first rule reduces guesswork about an unfamiliar file. The second makes “done” observable. For a
           deck, that could mean checking the exported slides. For a website, it could mean opening the actual
           page on a phone.
         </p>

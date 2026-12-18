@@ -6,7 +6,7 @@ import { AgentsMdPreview } from '@/components/codex-mockups';
 export const metadata = {
   title: 'How Codex reads AGENTS.md',
   description:
-    'Keep one short set of rules close to the work. The folder you start in determines which project instructions can apply.',
+    'Use the same AGENTS.md for Codex and Claude Code. Where you start Codex determines which project rules it reads.',
 };
 
 export default function Page() {
@@ -71,7 +71,7 @@ export default function Page() {
         <CodeBlock title="Check the effective instructions">{`What is your working folder? Which instruction files apply here, and which more specific rule takes priority? List the verification step and the boundary for publishing. Do not change files.`}</CodeBlock>
         <p>
           If the answer looks wrong, check the folder, empty files, overrides and size limit. For teams that
-          also use Claude, see <Link href="/agent-files">shared instructions</Link>.
+          also use Claude Code, see <Link href="/agent-files">the shared AGENTS.md starter</Link>.
         </p>
       </section>
     </Lesson>

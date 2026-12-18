@@ -22,7 +22,7 @@ export default function Page() {
         'Codex permission modes',
         'Claude permission modes',
       ]}
-      next={['/agent-files', 'Share project instructions between tools']}
+      next={['/agent-files', 'Share AGENTS.md between tools']}
     >
       <section>
         <h2>Find the right integration</h2>

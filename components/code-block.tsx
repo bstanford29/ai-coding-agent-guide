@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { Icon } from './icon';
 
 type Kind = 'prompt' | 'terminal' | 'file' | 'example';
 const labels: Record<Kind, string> = {
@@ -40,14 +41,18 @@ export function CodeBlock({
     reset.current = setTimeout(() => setNotice(''), 3500);
   }
   return (
-    <div className="sample">
+    <div className="sample" data-kind={kind}>
       <div className="sample-bar">
         <div>
-          <span>{labels[kind]}</span>
+          <span>
+            <Icon name={kind === 'terminal' ? 'terminal' : kind === 'prompt' ? 'chat' : 'file'} size={15} />
+            {labels[kind]}
+          </span>
           {title && <strong>{title}</strong>}
         </div>
         {kind !== 'example' && (
           <button type="button" onClick={copy} aria-label={'Copy ' + (title ?? labels[kind])}>
+            <Icon name={notice === 'Copied' ? 'check' : 'pages'} size={15} />
             {notice === 'Copied' ? 'Copied' : 'Copy'}
           </button>
         )}

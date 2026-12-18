@@ -23,7 +23,7 @@ export default function Page() {
         'Codex mobile',
         'Codex code review',
       ]}
-      next={['/codex/agents-md', 'Make project instructions available to the task']}
+      next={['/codex/agents-md', 'Check the AGENTS.md rules for this task']}
     >
       <section>
         <h2>Try a task without a repository</h2>

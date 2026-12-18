@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
-import { BriefTable, ReviewPractice } from '@/components/practice';
+import { AnswerKey, ReviewPractice } from '@/components/practice';
 import { CodeBlock } from '@/components/code-block';
 import { DemoStep } from '@/components/demo-step';
 import { draftPrompt, filePrompt, inspectPrompt, editPrompt } from '@/lib/practice';
@@ -60,7 +60,7 @@ export default function Page() {
           title="Read the result together"
           expected="Open the brief. Check each row against the source. Ask what is wrong with the claim that launch day is confirmed."
         >
-          <BriefTable />
+          <AnswerKey />
           <p>
             Line [5] leaves 15 January unapproved. Narrow the browser window and check each column remains
             readable.

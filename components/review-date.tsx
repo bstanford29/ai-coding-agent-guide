@@ -16,8 +16,16 @@ export function ReviewDate({ date }: { date: string }) {
     () => false
   );
   return (
-    <span className={stale ? 'text-amber-300 text-xs' : 'text-[#aaa] text-xs'}>
-      Docs checked <time dateTime={date}>{date}</time>
+    <span className={stale ? 'review-date stale' : 'review-date'}>
+      Docs checked{' '}
+      <time dateTime={date}>
+        {new Date(date).toLocaleDateString('en-GB', {
+          timeZone: 'UTC',
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+        })}
+      </time>
       {stale && ' · Over 30 days ago. Check the official links for changes.'}
     </span>
   );

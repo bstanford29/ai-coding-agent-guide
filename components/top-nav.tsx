@@ -1,49 +1,65 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Icon } from './icon';
+import { Browse } from './sidebar';
 
-export function TopNav({ onMenuClick, isOpen }: { onMenuClick: () => void; isOpen: boolean }) {
+function changeTheme() {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
+  try {
+    localStorage.setItem('field-guide-theme', root.dataset.theme);
+  } catch {
+    /* The current page can still change theme in a private window. */
+  }
+}
+
+export function TopNav() {
+  const path = usePathname();
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 backdrop-blur-xl bg-[#0a0a0a]/85 border-b border-[var(--color-border)]">
-      <div className="h-[56px] px-4 md:px-6 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <button
-            onClick={onMenuClick}
-            aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
-            aria-expanded={isOpen}
-            aria-controls="mobile-navigation"
-            className="md:hidden w-11 h-11 flex items-center justify-center rounded border border-[var(--color-border)] text-[#bbb] hover:text-white hover:border-[var(--color-border-hover)] transition-colors"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
-            </svg>
-          </button>
-          <Link
-            href="/"
-            onClick={isOpen ? onMenuClick : undefined}
-            className="font-[family-name:var(--font-display)] font-bold text-xs tracking-[0.15em] text-[#bbb] hover:text-[color:var(--color-primary)] uppercase transition-colors truncate"
-          >
-            AI Coding Agent Guide
+    <header className="masthead">
+      <div className="nav-wrap">
+        <Link href="/" className="wordmark">
+          <span className="book-art" aria-hidden />
+          Agent Field Guide
+        </Link>
+        <nav aria-label="Main" className="primary">
+          <Link href="/day-1-wins" aria-current={path === '/day-1-wins' ? 'page' : undefined}>
+            First lesson
           </Link>
+          <Link href="/install" aria-current={path === '/install' ? 'page' : undefined}>
+            <span className="nav-pixel claude" aria-hidden />
+            Claude Code
+          </Link>
+          <Link href="/codex" aria-current={path === '/codex' ? 'page' : undefined}>
+            <span className="nav-pixel codex" aria-hidden />
+            Codex
+          </Link>
+          <Browse className="all-link">
+            All lessons <Icon name="down" size={15} />
+          </Browse>
+        </nav>
+        <div className="nav-tools">
+          <Browse search className="find" label="Search lessons">
+            <Icon name="search" size={17} />
+            <span>Search</span>
+            <kbd>⌘ K</kbd>
+          </Browse>
+          <button className="icon-btn night-switch" type="button" onClick={changeTheme}>
+            <span className="in-day">
+              <Icon name="moon" size={20} />
+              <span className="sr-only">Use night theme</span>
+            </span>
+            <span className="in-night">
+              <Icon name="sun" size={20} />
+              <span className="sr-only">Use day theme</span>
+            </span>
+          </button>
+          <Browse className="icon-btn menu-toggle" label="All lessons">
+            <Icon name="menu" size={21} />
+          </Browse>
         </div>
-        <a
-          href="https://brandonstanford.ai"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-[family-name:var(--font-display)] text-xs text-[#999] hover:text-[color:var(--color-primary)] transition-colors duration-200 hidden sm:block"
-        >
-          by Brandon Stanford
-        </a>
       </div>
     </header>
   );
