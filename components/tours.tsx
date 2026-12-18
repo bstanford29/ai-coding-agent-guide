@@ -128,7 +128,8 @@ function Player({
   const [error, setError] = useState(false);
   const transcript = useRef<HTMLDetailsElement>(null);
   const name = desktop[tool].label + ' on ' + platforms[platform];
-  const url = tourAsset(tool, platform, 'tour.mp4');
+  const filename = `${tool}-${platform}.mp4`;
+  const url = tourAsset(tool, platform, filename);
 
   const promptId = active > 5 ? 'file' : 'draft';
 
@@ -193,7 +194,7 @@ function Player({
           <Link href={exercise + '#' + promptId} onClick={openPrompt}>
             Open prompt {active > 5 ? 2 : 1} <Icon name="arrow" size={16} />
           </Link>
-          <a href={url} download={tool + '-' + platform + '.mp4'}>
+          <a href={url} download={filename}>
             <Icon name="download" size={16} /> Save video
           </a>
         </div>
