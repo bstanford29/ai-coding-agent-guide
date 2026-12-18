@@ -1,12 +1,11 @@
+import { DesktopFilm, CloseUp } from '@/components/tours';
 import Link from 'next/link';
-import { Lesson, DocLink } from '@/components/lesson';
+import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
-import { CodexAppProjectMockup } from '@/components/codex-mockups';
 
 export const metadata = {
   title: 'Codex in ChatGPT desktop',
-  description:
-    'Choose Codex, select the working location and inspect the permissions. The important part of a chat is the file it changes.',
+  description: 'Find Codex in ChatGPT, select a folder and check what changed on your computer.',
 };
 
 export default function Page() {
@@ -26,45 +25,61 @@ export default function Page() {
       ]}
       next={['/codex/cli', 'Run a local task from the terminal']}
     >
-      <section>
-        <h2>Open one project</h2>
-        <ol>
-          <li>
-            Use{' '}
-            <DocLink name="ChatGPT desktop">
-              ChatGPT desktop for macOS, Windows or supported Linux distributions
-            </DocLink>
-            . Check the account and workspace. Select <strong>Codex</strong> in the product menu.
-          </li>
-          <li>
-            Start one chat. Under <strong>Work in</strong>, choose <strong>This computer</strong> and the
-            intended folder. For an isolated copy of a Git project, check the separate Worktree control and
-            starting branch.
-          </li>
-          <li>
-            Open permissions below the message box. Check who reviews requests and what can run inside the
-            workspace. <Link href="/codex/approvals-sandbox">Ask for approval</Link> can still permit
-            in-folder writes.
-          </li>
-        </ol>
-        <p>
-          Some workspaces show a separate Work option. Others put those capabilities in ChatGPT. For this
-          walkthrough choose Codex. If it is missing, check the workspace before you change anything.
-        </p>
-        <CodexAppProjectMockup />
+      <section id="watch">
+        <h2 className="sr-only">Desktop video</h2>
+        <DesktopFilm tool="codex" />
       </section>
-      <section>
-        <h2>Find the result</h2>
-        <p>
-          Open the file list and changes after the task. Local edits may already be on disk. Inspect the
-          relevant file and compare its visible behavior with the request. For the sample brief, open it in a
-          browser and check all three actions.
-        </p>
-        <CodeBlock title="Check what happened">{`Stop making changes. List the files you created or modified in this task, which checks you ran and which checks you skipped. Did you actually open the final file? Give me its location.`}</CodeBlock>
-        <p>
-          Use the answer to find the result. Check the file directly. A writer can overlook a missing row or
-          an unrelated change.
-        </p>
+      <section id="controls">
+        <h2>Find the controls</h2>
+        <CloseUp tool="codex" scene="product" title="Select Codex in ChatGPT">
+          Open the product menu at the top of the sidebar. Choose <b>Codex</b>, then <b>New chat</b>. If it’s
+          missing, check your account and workspace.
+        </CloseUp>
+        <CloseUp tool="codex" scene="local" title="Work in → This computer">
+          Choose the computer where you made <b>Agent practice</b>. Open the project picker and select just
+          that folder. Cloud tasks use a different environment.
+        </CloseUp>
+        <CloseUp tool="codex" scene="permission" title="Select Ask for approval">
+          You review approval requests. Codex can still edit files inside the workspace without asking.{' '}
+          <Link className="guide-link" href="/codex/approvals-sandbox">
+            Check permissions
+          </Link>
+        </CloseUp>
+      </section>
+      <section id="follow">
+        <h2>Follow along with five notes</h2>
+        <CloseUp tool="codex" scene="prompt" title="Paste the first prompt">
+          Copy{' '}
+          <Link className="guide-link" href="/day-1-wins#draft">
+            Draft in chat
+          </Link>
+          , paste it in the message box and send. The five notes are included.
+        </CloseUp>
+        <CloseUp tool="codex" scene="reply" title="Check the date">
+          Read line 5. The team discussed 15 January. If the draft treats that date as final, correct it in
+          the same chat.
+        </CloseUp>
+        <CloseUp tool="codex" scene="write" title="Check the file list">
+          Send{' '}
+          <Link className="guide-link" href="/day-1-wins#file">
+            Create the brief
+          </Link>
+          . Look for one new file, <b>brief.html</b>. Check the folder directly even if the response says it
+          worked.
+        </CloseUp>
+        <CloseUp tool="codex" scene="brief" title="Open the saved brief">
+          Double-click the file in Finder or File Explorer. Compare the three actions, owners and dates with
+          the{' '}
+          <Link className="guide-link" href="/day-1-wins#answer">
+            answer key
+          </Link>
+          .
+        </CloseUp>
+        <details>
+          <summary>Ask Codex what it actually checked</summary>
+
+          <CodeBlock title="Check what happened">{`Stop making changes. List the files you created or modified in this task, which checks you ran and which checks you skipped. Did you actually open the final file? Give me its location.`}</CodeBlock>
+        </details>
       </section>
       <section>
         <h2>When to start another chat</h2>

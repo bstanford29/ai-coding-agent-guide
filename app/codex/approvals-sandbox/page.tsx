@@ -1,3 +1,4 @@
+import { CloseUp } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -27,9 +28,14 @@ export default function Page() {
     >
       <section>
         <h2>Who handles requests?</h2>
+        <CloseUp tool="codex" scene="permission" title="Choose Ask for approval in Codex">
+          Use the permissions menu below the message box. The selected option has a check mark.{' '}
+          <Link className="guide-link" href="/codex/app">
+            Full video
+          </Link>
+        </CloseUp>
         <p>
-          In ChatGPT desktop, open the permissions control below the message box. Your previous choice and
-          workplace policy matter. With neither in effect, Codex can default to{' '}
+          Your previous choice and workplace policy matter. With neither in effect, Codex can default to{' '}
           <strong>Approve for me</strong>.
         </p>
         <CompareTable

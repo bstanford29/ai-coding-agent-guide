@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -18,6 +19,14 @@ export default function Page() {
       sources={['Claude project instructions', 'Codex memories', 'Codex project instructions']}
       next={['/thinking-controls', 'Decide how much planning a task needs']}
     >
+      <Sequence
+        steps={[
+          ['person', 'My preferences'],
+          ['note', 'Shared project rules'],
+          ['date', 'Facts for this task'],
+        ]}
+        choices
+      />
       <section>
         <h2>Use the right place for each fact</h2>
         <CompareTable

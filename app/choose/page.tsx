@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -29,6 +30,14 @@ export default function Page() {
       ]}
       next={['/app-vs-cli', 'Pick where the work should run']}
     >
+      <Sequence
+        steps={[
+          ['chat', 'Ask about a document'],
+          ['folder', 'Make a local file'],
+          ['cloud', 'Run a remote task'],
+        ]}
+        choices
+      />
       <section>
         <h2>Choose by task</h2>
         <CompareTable

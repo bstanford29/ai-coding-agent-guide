@@ -1,0 +1,74 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.157
+Press the Windows key and E to
+open File Explorer. In Documents,
+
+00:00:04.157 --> 00:00:06.466
+make an empty folder called Agent practice.
+
+00:00:06.967 --> 00:00:08.493
+Open Start and type Claude.
+
+00:00:08.493 --> 00:00:10.911
+Select the desktop app and sign in if asked.
+
+00:00:11.400 --> 00:00:13.172
+In the sidebar, choose Code.
+
+00:00:13.172 --> 00:00:15.775
+Open the environment menu and select Local.
+
+00:00:15.775 --> 00:00:18.826
+Then open the folder menu and
+choose your practice folder.
+
+00:00:19.333 --> 00:00:21.869
+Check the folder name. Select
+Manual so you can review the
+
+00:00:21.869 --> 00:00:23.696
+proposed edit before Claude writes the file.
+
+00:00:24.200 --> 00:00:26.053
+Copy the first prompt from the lesson.
+
+00:00:26.053 --> 00:00:29.305
+It includes five meeting notes.
+Paste it here and send it.
+
+00:00:29.305 --> 00:00:31.054
+We only want a draft in the chat.
+
+00:00:31.567 --> 00:00:33.615
+Compare the reply with line 5.
+
+00:00:33.615 --> 00:00:36.080
+The team discussed a January launch,
+
+00:00:36.080 --> 00:00:37.615
+but nobody approved the date.
+
+00:00:37.615 --> 00:00:39.829
+Look for it under open questions.
+
+00:00:40.333 --> 00:00:44.018
+Now paste the second prompt
+into the same conversation.
+
+00:00:44.018 --> 00:00:46.080
+Read the proposed change.
+
+00:00:46.080 --> 00:00:49.558
+Approve it only if it creates
+the one file you requested.
+
+00:00:50.067 --> 00:00:53.277
+Return to File Explorer and
+double-click the saved file.
+
+00:00:53.277 --> 00:00:55.503
+Look for three actions, a room with no owner,
+
+00:00:55.503 --> 00:00:58.090
+and a launch date that still needs approval.

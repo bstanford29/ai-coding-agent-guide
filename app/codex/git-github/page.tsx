@@ -1,3 +1,4 @@
+import { EditorPicture } from '@/components/field-pictures';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
@@ -18,6 +19,7 @@ export default function Page() {
       sources={['Codex best practices', 'GitHub review', 'Codex code review', 'Codex worktrees']}
       next={['/codex/worktrees', 'Keep independent edits separate']}
     >
+      <EditorPicture diff />
       <section>
         <h2>Review a local change</h2>
         <p>

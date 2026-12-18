@@ -32,6 +32,29 @@ const css = styles
   });
 if (/url\((?!["']?data:)/.test(css)) throw Error('Unbundled stylesheet asset.');
 
+// Store each movie once. Decode it only after the reader presses Play.
+// A local blob lets the native player seek and load caption tracks on file://.
+const mime = { webp: 'image/webp', vtt: 'text/vtt', mp4: 'video/mp4' };
+const media = {};
+for (const file of readdirSync('public/tours', { recursive: true })) {
+  const type = mime[file.split('.').pop()];
+  if (type) media['/tours/' + file.split(sep).join('/')] = data('public/tours/' + file, type);
+}
+function localMedia(files) {
+  return (path) => {
+    const value = files[path];
+    if (!value) throw Error('Missing guide media: ' + path);
+    if (!value.startsWith('data:') || value.startsWith('data:image/')) return value;
+    const bytes = atob(value.slice(value.indexOf(',') + 1));
+    const buffer = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) buffer[i] = bytes.charCodeAt(i);
+    const type = value.slice(5, value.indexOf(';'));
+    files[path] = URL.createObjectURL(new Blob([buffer], { type }));
+    return files[path];
+  };
+}
+const mediaScript = 'globalThis.guideAsset=(' + localMedia.toString() + ')(' + JSON.stringify(media) + ');';
+
 const adapter = resolve('scripts/offline.tsx');
 const entry =
   paths.map((r, i) => 'import * as Page' + i + ' from "./app' + routePath(r) + '/page";').join('\n') +
@@ -58,6 +81,12 @@ const chapters = paths.map((route) => {
   const heading = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, '');
   if (!heading) throw Error('Missing title at ' + route);
   const content = main
+    .replace(/<button\b[^>]*>[\s\S]*?<\/button>/g, (button) => {
+      const photo = button.match(/<img\b[^>]*src="(\/tours\/[^"]+)"[^>]*>/);
+      if (!photo) return button;
+      if (!media[photo[1]]) throw Error('Missing video still: ' + photo[1]);
+      return photo[0].replace(photo[1], media[photo[1]]);
+    })
     .replaceAll('href="/', 'href="#/')
     .replaceAll(' id="', ' id="' + route + '#')
     .replaceAll(' aria-labelledby="', ' aria-labelledby="' + route + '#')
@@ -79,7 +108,7 @@ const lessons = chapters
   .join('\n');
 const fallback =
   '<style>button,.chapter-side,.crumbs,.home-body [aria-haspopup]{display:none!important}.reading{display:block}.reading,.chapter-inner{max-width:760px}.reading{padding-bottom:24px}#library{padding:24px 0}#library ol{padding-top:12px;columns:240px 3}#library li{margin:8px 0;break-inside:avoid}.plain>div+div{margin-top:44px}</style>' +
-  '<main class="plain"><details class="wrap" id="library"><summary>All ' +
+  '<main class="plain"><p class="wrap">Enable JavaScript to play videos. You can also follow the pictures below.</p><details class="wrap" id="library"><summary>All ' +
   paths.length +
   ' pages</summary><ol>' +
   table +
@@ -108,6 +137,7 @@ const html =
   notices +
   '</pre></template>' +
   '<script>' +
+  mediaScript +
   script +
   '</script></body></html>';
 mkdirSync(dirname(output), { recursive: true });

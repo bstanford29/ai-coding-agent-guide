@@ -1,3 +1,4 @@
+import { FolderCheck } from '@/components/folder-check';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -28,9 +29,10 @@ export default function Page() {
     >
       <section>
         <h2>Inspect a trusted project</h2>
+        <FolderCheck project="sample-guide" />
         <p>
-          Follow the <Link href="/codex/install">terminal setup</Link> if needed. Open a trusted sample
-          repository. Check the current folder. Use a project with an existing test suite for this example.
+          Follow the <Link href="/codex/install">terminal setup</Link>. Open a trusted sample project with
+          tests. Run the command above and check the path before starting Codex.
         </p>
         <CodeBlock
           kind="terminal"

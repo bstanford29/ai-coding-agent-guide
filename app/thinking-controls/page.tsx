@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -25,6 +26,13 @@ export default function Page() {
       ]}
       next={['/mcp-servers', 'Look up a current source']}
     >
+      <Sequence
+        steps={[
+          ['note', 'Look up the source'],
+          ['proof', 'No deadline given'],
+          ['date', 'Keep the date open'],
+        ]}
+      />
       <section>
         <h2>Which control fits the problem?</h2>
         <CompareTable

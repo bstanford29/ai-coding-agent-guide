@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ALL_ROUTES, type Product } from '@/lib/nav';
 import { Sources } from '@/components/lesson';
+import { TourShelf } from '@/components/tours';
 import { BriefPreview } from '@/components/brief-preview';
 import { ReviewDate } from '@/components/review-date';
 import { Browse } from '@/components/sidebar';
@@ -13,7 +14,7 @@ const paths: { product: Product; title: string; description: string; topics: [st
     description: 'Open a folder in Claude and decide which changes to approve.',
     topics: [
       ['Set up Claude Code', '/install'],
-      ['Check permissions', '/permissions'],
+      ['Desktop app tour', '/desktop-app'],
       ['Your first session', '/first-session'],
     ],
   },
@@ -23,7 +24,7 @@ const paths: { product: Product; title: string; description: string; topics: [st
     description: 'Start in ChatGPT, pick a workspace and review the files Codex changes.',
     topics: [
       ['Set up Codex', '/codex/install'],
-      ['Check approvals', '/codex/approvals-sandbox'],
+      ['Desktop app tour', '/codex/app'],
       ['Your first session', '/codex/first-session'],
     ],
   },
@@ -66,16 +67,21 @@ export default function Home() {
               <i>&amp;</i> Codex
             </span>
           </h1>
-          <p>Turn five meeting notes into a one-page brief. Learn to guide either tool and check its work.</p>
+          <p>Watch either app on Mac or Windows. Then turn five meeting notes into a one-page brief.</p>
           <div className="cover-actions">
             <Link className="action" href="/day-1-wins">
               Start the 10-minute lesson <Icon name="arrow" size={20} />
             </Link>
-            <BriefPreview />
+            <Link className="preview-action" href="/#tours">
+              <Icon name="play" size={18} /> Watch the videos
+            </Link>
           </div>
         </div>
       </section>
       <div className="home-body wrap">
+        <section id="tours" aria-labelledby="tour-heading">
+          <TourShelf home />
+        </section>
         <section aria-labelledby="paths">
           <div className="section-head">
             <h2 id="paths">Choose your path</h2>
@@ -119,7 +125,8 @@ export default function Home() {
           <div>
             <p className="eyebrow">Practice with either tool</p>
             <h2 id="work">Try it on everyday work</h2>
-            <p>Each example gives you sample material, a prompt to copy and a way to check the answer.</p>
+            <p>Try a prompt with sample material, then check the answer.</p>
+            <BriefPreview />
           </div>
           <ul>
             {examples.map(([icon, label, detail, id]) => (

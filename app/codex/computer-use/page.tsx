@@ -1,3 +1,4 @@
+import { CloseUp } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -53,6 +54,9 @@ export default function Page() {
       </section>
       <section>
         <h2>Practice with an output you can see</h2>
+        <CloseUp tool="codex" scene="brief" title="What should be visible?">
+          Check all three rows and the unresolved date. This clip shows the file you’ll inspect.
+        </CloseUp>
         <p>
           Open <code>brief.html</code> from the <Link href="/day-1-wins">first lesson</Link> in a practice
           window. Keep private tabs closed. Use a permitted view of that window or a cropped screenshot. Skip

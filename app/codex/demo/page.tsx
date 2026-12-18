@@ -1,3 +1,4 @@
+import { CloseUp } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { AnswerKey, ReviewPractice } from '@/components/practice';
@@ -29,6 +30,9 @@ export default function Page() {
     >
       <section>
         <h2>What to have ready</h2>
+        <CloseUp tool="codex" scene="product" title="Choose Codex in ChatGPT">
+          Watch the sample once. Then run it with the group, pausing before each change.
+        </CloseUp>
         <p>
           Open an approved ChatGPT desktop workspace and select Codex. Choose <strong>This computer</strong>{' '}
           and a new empty <strong>Agent practice</strong> folder. Close private windows, hide notifications

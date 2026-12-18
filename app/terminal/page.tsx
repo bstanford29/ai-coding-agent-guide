@@ -1,3 +1,4 @@
+import { FolderCheck } from '@/components/folder-check';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -29,10 +30,10 @@ export default function Page() {
     >
       <section>
         <h2>Read the screen from the folder up</h2>
+        <FolderCheck project="Agent practice" />
         <p>
-          After <Link href="/install">installing the CLI</Link>, open the terminal in an empty practice
-          folder. On macOS or Linux, <code>pwd</code> prints the working directory. PowerShell uses{' '}
-          <code>Get-Location</code>. If the path looks wrong, stop and choose another folder.
+          After <Link href="/install">installing the CLI</Link>, open the terminal in your practice folder.
+          Run the command above. Your path will differ. Check that it ends in the folder you chose.
         </p>
         <CodeBlock kind="terminal" title="Open in Manual mode">{`claude --permission-mode manual`}</CodeBlock>
         <TerminalMockup

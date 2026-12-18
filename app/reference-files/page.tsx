@@ -1,3 +1,4 @@
+import { FilePath } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -19,6 +20,9 @@ export default function Page() {
       sources={['Claude project instructions', 'Claude Code best practices']}
       next={['/memory', 'Check what the tools remember']}
     >
+      <FilePath folders={['.claude', 'rules']} file="report-sources.md">
+        This example applies to Markdown files inside the reports folder.
+      </FilePath>
       <section>
         <h2>Choose what loads on its own</h2>
         <CompareTable

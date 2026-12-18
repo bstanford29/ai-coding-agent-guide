@@ -29,6 +29,8 @@ export const NAV_GROUPS: NavGroup[] = [
     routes: [
       { href: '/', label: 'Overview', tier: 'home', product: 'shared', status: 'live' },
       { href: '/day-1-wins', label: 'Your first 10 minutes', tier: 'A', product: 'shared', status: 'live', subtitle: 'One brief and five work examples', keywords: 'practice meeting notes spreadsheets excel decks presentations email research prompts inbox follow-up' },
+      { href: '/mac', label: 'Mac walkthroughs', tier: 'A', product: 'shared', status: 'live', subtitle: 'Claude Code and Codex in one minute each', keywords: 'macOS apple desktop launch Finder Spotlight videos tours' },
+      { href: '/windows', label: 'Windows walkthroughs', tier: 'A', product: 'shared', status: 'live', subtitle: 'Claude Code and Codex in one minute each', keywords: 'PC windows 11 desktop File Explorer Start videos tours' },
     ],
   },
   {
@@ -52,7 +54,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/install', label: 'Install', tier: 'A', product: 'claude', status: 'live', subtitle: 'Desktop first, terminal optional', keywords: 'setup download sign in' },
       { href: '/permissions', label: 'Permissions', tier: 'A', product: 'claude', status: 'live', subtitle: 'What can change without asking', keywords: 'approvals mode sandbox manual auto' },
       { href: '/first-session', label: 'First session', tier: 'A', product: 'claude', status: 'live', subtitle: 'Draft, approve, check, recover', keywords: 'brief exercise recover undo rewind' },
-      { href: '/desktop-app', label: 'Desktop app tour', tier: 'A', product: 'claude', status: 'live', subtitle: 'Windows, tabs, visual diffs' },
+      { href: '/desktop-app', label: 'Desktop app tour', tier: 'A', product: 'claude', status: 'live', subtitle: 'A one-minute video and illustrated steps', keywords: 'windows mac video walkthrough folder manual' },
       { href: '/terminal', label: 'Terminal tour', tier: 'A', product: 'claude', status: 'live', subtitle: 'Shortcuts, menus, keys', keywords: 'cli keyboard shortcuts' },
       { href: '/claude-ide', label: 'IDE setup', tier: 'A', product: 'claude', status: 'live', subtitle: 'VS Code, forks, JetBrains' },
       { href: '/claude-md', label: 'AGENTS.md in Claude Code', tier: 'A', product: 'claude', status: 'live', subtitle: 'Check which project rules loaded', keywords: 'instructions memory claude.md' },
@@ -96,7 +98,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/codex/install', label: 'Install', tier: 'A', product: 'codex', status: 'live', subtitle: 'Sign in and open a folder', keywords: 'setup download desktop' },
       { href: '/codex/approvals-sandbox', label: 'Approvals', tier: 'A', product: 'codex', status: 'live', subtitle: 'Who can approve changes', keywords: 'permissions modes auto review' },
       { href: '/codex/first-session', label: 'First session', tier: 'A', product: 'codex', status: 'live', subtitle: 'Inspect, stop, then edit', keywords: 'brief exercise review' },
-      { href: '/codex/app', label: 'Desktop app', tier: 'A', product: 'codex', status: 'live', subtitle: 'Codex in ChatGPT' },
+      { href: '/codex/app', label: 'Desktop app', tier: 'A', product: 'codex', status: 'live', subtitle: 'Codex in ChatGPT', keywords: 'windows mac ChatGPT video walkthrough folder' },
       { href: '/codex/cli', label: 'CLI', tier: 'A', product: 'codex', status: 'live', subtitle: 'Terminal agent basics' },
       { href: '/codex/ide', label: 'IDE extension', tier: 'A', product: 'codex', status: 'live', subtitle: 'Sidebar and cloud handoff' },
     ],

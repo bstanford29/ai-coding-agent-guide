@@ -1,3 +1,4 @@
+import { EditorPicture } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -24,6 +25,7 @@ export default function Page() {
       ]}
       next={['/agent-files', 'Share AGENTS.md between tools']}
     >
+      <EditorPicture />
       <section>
         <h2>Find the right integration</h2>
         <CompareTable

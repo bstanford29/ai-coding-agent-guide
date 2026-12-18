@@ -1,5 +1,11 @@
 // Keep vendor URLs in one place. A lesson's review date belongs to that lesson.
 export const docs = {
+  'Finder folders': 'https://support.apple.com/guide/mac-help/organize-files-with-folders-mh26885/mac',
+  'Mac shortcuts': 'https://support.apple.com/en-us/102650',
+  'File Explorer':
+    'https://support.microsoft.com/en-us/windows/file-explorer-in-windows-ef370130-1cca-9dc5-e0df-2f7416fe1cb1',
+  'Windows shortcuts':
+    'https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec',
   'Terminal quickstart': 'https://code.claude.com/docs/en/quickstart',
   'Claude Desktop setup': 'https://code.claude.com/docs/en/desktop-quickstart',
   'First day with Claude Code':

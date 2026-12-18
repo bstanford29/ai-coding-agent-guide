@@ -1,3 +1,4 @@
+import { CloseUp } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -27,10 +28,15 @@ export default function Page() {
     >
       <section>
         <h2>Find the active mode</h2>
+        <CloseUp tool="claude" scene="permission" title="Select Manual in Claude Desktop">
+          Open the mode menu near the prompt. Check the label again before you send.{' '}
+          <Link className="guide-link" href="/desktop-app">
+            Full video
+          </Link>
+        </CloseUp>
         <p>
-          In Claude Desktop, open <strong>Code</strong> and check the mode near the prompt. In a terminal,{' '}
-          <kbd>Shift + Tab</kbd> cycles the available modes. Read the name that appears. Terminal and VS Code
-          sessions can start in <strong>Auto</strong>.
+          In a terminal, <kbd>Shift + Tab</kbd> cycles the available modes. Read the name that appears.
+          Terminal and VS Code sessions can start in <strong>Auto</strong>.
         </p>
         <Callout variant="warn" title="Check what the tool can actually do">
           A request to “read only” helps direct the task. It cannot limit the tool’s access. File reads and

@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -18,6 +19,13 @@ export default function Page() {
       sources={['Codex best practices', 'Long-running work', 'Codex scheduled tasks', 'Codex worktrees']}
       next={['/codex/demo', 'Try the Codex demo']}
     >
+      <Sequence
+        steps={[
+          ['alert', 'Pause the task'],
+          ['folder', 'Check changed files'],
+          ['check', 'Confirm the next step'],
+        ]}
+      />
       <section>
         <h2>Stop before making the problem bigger</h2>
         <CodeBlock title="Recovery prompt">{`Stop here. List the files you changed, checks you actually ran and anything still uncertain. Do not undo unrelated work. Identify which changes are local and whether anything reached another service. Make no further changes.`}</CodeBlock>

@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { Callout } from '@/components/callout';
@@ -25,6 +26,13 @@ export default function Page() {
       ]}
       next={['/tips-mistakes', 'Review common mistakes and recovery steps']}
     >
+      <Sequence
+        steps={[
+          ['note', 'Jo will draft the checklist'],
+          ['check', 'Owner is Jo'],
+          ['date', 'Deadline unknown'],
+        ]}
+      />
       <section>
         <h2>Choose the smallest useful routine</h2>
         <p>

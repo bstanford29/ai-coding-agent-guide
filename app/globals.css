@@ -1102,7 +1102,7 @@ body:has(dialog[open]) {
   }
   .brief-inner {
     display: block;
-    min-height: min(46dvh, 365px);
+    min-height: clamp(0px, 86dvh - 282px, 365px);
   }
   .brief-inner .eyebrow {
     display: none;

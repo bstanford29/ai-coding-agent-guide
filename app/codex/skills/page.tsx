@@ -1,3 +1,4 @@
+import { FilePath } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -17,6 +18,9 @@ export default function Page() {
       sources={['Codex skills', 'Claude skills', 'Codex best practices']}
       next={['/codex/subagents', 'Split a review into independent questions']}
     >
+      <FilePath folders={['.agents', 'skills', 'weekly-brief']} file="SKILL.md">
+        Save the recipe here. Use /skills to look for weekly-brief in Codex.
+      </FilePath>
       <section>
         <h2>Save the steps in the right folder</h2>
         <p>

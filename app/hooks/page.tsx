@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { Callout } from '@/components/callout';
@@ -18,6 +19,13 @@ export default function Page() {
       sources={['Claude hooks', 'Hook examples', 'Claude permissions']}
       next={['/automation', 'Plan a small, verifiable script']}
     >
+      <Sequence
+        steps={[
+          ['alert', 'Claude needs attention'],
+          ['terminal', 'Notification hook'],
+          ['screen', 'Local reminder'],
+        ]}
+      />
       <section>
         <h2>Pick the event first</h2>
         <CompareTable

@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
@@ -18,6 +19,13 @@ export default function Page() {
       sources={['Codex scheduled tasks', 'Codex worktrees', 'OpenAI pricing']}
       next={['/codex/computer-use', 'Choose between a browser and desktop control']}
     >
+      <Sequence
+        steps={[
+          ['check', 'Try three test rows'],
+          ['proof', 'Find the failure on row 2'],
+          ['time', 'Repeat once it works'],
+        ]}
+      />
       <section>
         <h2>Try the prompt before scheduling it</h2>
         <p>

@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
@@ -17,6 +18,13 @@ export default function Page() {
       sources={['Claude commands', 'Claude skills', 'Claude reviews', 'Checkpoints']}
       next={['/thinking-controls', 'Choose a plan or a reasoning level']}
     >
+      <Sequence
+        steps={[
+          ['terminal', 'Type / in Claude Code'],
+          ['check', 'Choose /help'],
+          ['screen', 'See available controls'],
+        ]}
+      />
       <section>
         <h2>Follow a task from start to finish</h2>
         <p>

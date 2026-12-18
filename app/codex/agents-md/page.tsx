@@ -1,3 +1,4 @@
+import { FilePath } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -18,6 +19,9 @@ export default function Page() {
       sources={['Codex project instructions', 'Codex best practices']}
       next={['/codex/config', 'Choose session or project settings']}
     >
+      <FilePath folders={['sample-guide', 'reports']} file="AGENTS.override.md">
+        In this example, Codex reads the project rules first, then the reports override.
+      </FilePath>
       <section>
         <h2>Trace a session from home to the working folder</h2>
         <ol>

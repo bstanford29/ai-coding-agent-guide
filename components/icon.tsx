@@ -1,4 +1,8 @@
 const shapes = {
+  play: 'M7 4l12 8-12 8z',
+  screen: 'M4 4h16a2 2 0 0 1 2 2v10H2V6a2 2 0 0 1 2-2ZM12 16v4m-5 0h10',
+  windows: 'M3 4h8v7H3zM14 4h7v7h-7zM3 14h8v7H3zM14 14h7v7h-7z',
+  folder: 'M3 5h7l2 3h9v12H3zM3 11h18',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
   exit: 'M6 18 18 6M7 6h11v11',

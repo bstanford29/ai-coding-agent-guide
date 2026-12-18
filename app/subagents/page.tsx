@@ -1,3 +1,4 @@
+import { SplitWork } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -19,6 +20,12 @@ export default function Page() {
       sources={['Claude subagents', 'Claude Code best practices', 'Claude worktrees', 'Claude commands']}
       next={['/worktrees', 'Set up separate working folders']}
     >
+      <SplitWork
+        source="Brief and notes"
+        first="Check all three tasks"
+        second="Verify dates and owners"
+        review
+      />
       <section>
         <h2>Choose the right kind of help</h2>
         <CompareTable

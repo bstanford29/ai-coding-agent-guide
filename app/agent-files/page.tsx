@@ -1,3 +1,4 @@
+import { FilePath } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -26,16 +27,14 @@ export default function Page() {
       ]}
       next={['/reference-files', 'Decide which details belong in a reference file']}
     >
+      <FilePath folders={['Agent practice']} file="AGENTS.md">
+        Keep one set of project rules in the top folder for both tools.
+      </FilePath>
       <section>
         <h2>Start with one shared file</h2>
         <p>
-          Open the top folder of the project. If it already contains <code>AGENTS.md</code>, read it before
-          proposing an edit. For a new project, put one plain-text file named <code>AGENTS.md</code> there.
-          Both tools can use that same file.
-        </p>
-        <p>
-          Include the rules you would repeat on every task. Keep the people, deadlines and details of a
-          particular meeting in the prompt. Here’s a starter for a team that writes briefs.
+          If <code>AGENTS.md</code> exists, read it before proposing changes. Otherwise start with the plain
+          text below. Include rules you repeat. Keep meeting details in the prompt.
         </p>
         <CodeBlock kind="file" title="AGENTS.md">
           {projectRules}

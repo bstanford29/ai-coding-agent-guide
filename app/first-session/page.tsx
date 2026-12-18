@@ -1,3 +1,4 @@
+import { CloseUp } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -29,32 +30,34 @@ export default function Page() {
       next={['/desktop-app', 'See the desktop controls and a sample change']}
     >
       <section>
-        <h2>1. Name the boundary</h2>
-        <p>
-          Open an empty <strong>Agent practice</strong> folder. Check{' '}
-          <Link href="/permissions">permissions</Link> first. Choose <strong>Manual</strong> if you want to
-          review proposed edits. In the terminal, cycle available modes with <kbd>Shift + Tab</kbd> and read
-          the displayed label.
-        </p>
-        <p>Use the notes in this prompt. You do not need access to a real meeting, inbox or repository.</p>
+        <h2>1. Ask for a draft</h2>
+        <CloseUp tool="claude" scene="prompt" title="Paste the five notes">
+          Check that <b>Agent practice</b> is empty. Choose{' '}
+          <Link className="guide-link" href="/permissions">
+            Manual
+          </Link>{' '}
+          to review edits. Paste the prompt below and send it.{' '}
+          <Link className="guide-link" href="/desktop-app">
+            Watch from the start
+          </Link>
+        </CloseUp>
         <CodeBlock title="Get the draft">{draftPrompt}</CodeBlock>
         <p>
-          Expect one decision and three actions. Maya has a deadline. Leo does not. Nobody owns the booking.
-          The launch date still needs approval. Ask Claude to fix any mistake in chat first.
+          Expect three actions. Only Maya has a deadline. Nobody owns the booking. The launch needs approval.
+          Correct errors in chat.
         </p>
       </section>
       <section>
-        <h2>2. Approve the intended change</h2>
+        <h2>2. Create one file</h2>
+        <CloseUp tool="claude" scene="write" title="Read the proposed change">
+          If a request appears, approve only <b>brief.html</b> in the practice folder. If it exists already,
+          start in another empty folder.
+        </CloseUp>
         <p>Only after you agree with the draft, send the second prompt in the same conversation.</p>
         <CodeBlock title="Make one local file">{filePrompt}</CodeBlock>
         <p>
-          Read the path and proposed change. A diff shows additions and removals. Reject any unrelated write,
-          request for a connected service or broad permission. If the file already exists, start in another
-          empty practice folder.
-        </p>
-        <p>
-          Double-click the saved file. Compare it with the <Link href="/day-1-wins#answer">answer key</Link>.
-          Check the narrow layout and the date. A summary of a file cannot show you a clipped row.
+          Decline unrelated edits or extra access. Open the saved file and check each row against the{' '}
+          <Link href="/day-1-wins#answer">answer key</Link>. Try a narrow window too.
         </p>
       </section>
       <section>

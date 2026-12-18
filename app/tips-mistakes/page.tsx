@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -18,6 +19,13 @@ export default function Page() {
       sources={['Claude Code best practices', 'Claude commands', 'Checkpoints', 'Claude permission modes']}
       next={['/demo', 'Practice the habits in the two-tool demo']}
     >
+      <Sequence
+        steps={[
+          ['chat', 'Ask for one result'],
+          ['note', 'Open the result'],
+          ['proof', 'Check it against the source'],
+        ]}
+      />
       <section>
         <h2>Start with one observable result</h2>
         <div className="space-y-3">

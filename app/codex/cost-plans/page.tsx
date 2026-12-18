@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson, DocLink } from '@/components/lesson';
 import { Callout } from '@/components/callout';
 import { CompareTable } from '@/components/compare-table';
@@ -25,6 +26,13 @@ export default function Page() {
       ]}
       next={['/codex/tips-mistakes', 'Recover a task that went off course']}
     >
+      <Sequence
+        steps={[
+          ['person', 'Confirm the account'],
+          ['screen', 'Settings → Usage'],
+          ['time', 'Check the reset time'],
+        ]}
+      />
       <section>
         <h2>Check the account you are actually using</h2>
         <ol>

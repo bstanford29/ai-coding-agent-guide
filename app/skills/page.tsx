@@ -1,3 +1,4 @@
+import { FilePath } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -19,6 +20,9 @@ export default function Page() {
       sources={['Claude skills', 'Steering Claude', 'Claude commands']}
       next={['/hooks', 'Learn when a hook makes sense']}
     >
+      <FilePath folders={['.claude', 'skills', 'weekly-brief']} file="SKILL.md">
+        Put the recipe in the project’s .claude folder. Run it with /weekly-brief.
+      </FilePath>
       <section>
         <h2>Pick the right place for a rule</h2>
         <CompareTable

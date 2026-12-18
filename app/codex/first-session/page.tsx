@@ -1,3 +1,4 @@
+import { CloseUp } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -26,12 +27,17 @@ export default function Page() {
       next={['/codex/app', 'Find the folder and review changes in the app']}
     >
       <section>
-        <h2>1. Look first, then stop</h2>
+        <h2>1. Ask for a draft</h2>
+        <CloseUp tool="codex" scene="prompt" title="Paste the five notes">
+          Choose <b>This computer</b> and the empty <b>Agent practice</b> folder. Paste the prompt below and
+          send it.{' '}
+          <Link className="guide-link" href="/codex/app">
+            Watch from the start
+          </Link>
+        </CloseUp>
         <p>
-          In ChatGPT desktop select <strong>Codex</strong> and <strong>This computer</strong>. Use an empty{' '}
-          <strong>Agent practice</strong> folder. Read{' '}
-          <Link href="/codex/approvals-sandbox">what approval requests cover</Link>. In-folder edits can
-          happen without asking, so check the file list before you begin.
+          Check <Link href="/codex/approvals-sandbox">permissions</Link> first. Codex can edit files inside
+          the folder without asking.
         </p>
         <CodeBlock title="Inspect the supplied notes">{draftPrompt}</CodeBlock>
         <p>
@@ -40,21 +46,19 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>2. Authorize one output</h2>
+        <h2>2. Create one file</h2>
+        <CloseUp tool="codex" scene="write" title="Inspect what changed">
+          Look for <b>brief.html</b>. Local edits may already be on disk. A new file may have no Git
+          comparison.
+        </CloseUp>
         <p>
-          Continue only after checking the draft. If you started in a read-only session, keep it read-only
-          until you deliberately choose a writable practice environment. Transfer the checked draft and source
-          notes if you switch chats.
+          Check the draft first. This step needs a writable practice folder. If you switch chats, bring the
+          draft and notes with you.
         </p>
         <CodeBlock title="Make the brief">{filePrompt}</CodeBlock>
         <p>
-          Review the list of changes. Local edits can already be on disk when the diff appears. A new file in
-          an ordinary folder might not have a Git comparison. Open it in the browser either way.
-        </p>
-        <p>
-          Compare the brief with the <Link href="/day-1-wins#answer">three expected actions</Link>. Check that
-          no one invented a second deadline or approved the launch. If something else changed, stop and
-          inspect before trying to undo anything.
+          Open the file. Check the <Link href="/day-1-wins#answer">three actions</Link> and unresolved launch
+          date. If anything else changed, stop and inspect it.
         </p>
       </section>
       <section>

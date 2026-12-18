@@ -1,3 +1,4 @@
+import { AppOpening } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -29,28 +30,21 @@ export default function Page() {
     >
       <section>
         <h2>Start in ChatGPT desktop</h2>
+        <AppOpening tool="codex" />
+        <p>
+          Need the app? <DocLink name="ChatGPT desktop">Download ChatGPT</DocLink> for Mac, Windows or
+          supported Linux systems. Sign in with the account that has access.
+        </p>
         <ol>
           <li>
-            Open the app or use{' '}
-            <DocLink name="ChatGPT desktop">
-              OpenAI’s ChatGPT downloads for Mac, Windows and supported Linux systems
-            </DocLink>
-            . Check the <DocLink name="ChatGPT desktop quickstart">step-by-step quickstart</DocLink> if the
-            layout differs.
+            Choose <b>Codex</b> in the product menu. Start a chat and select <b>Work in → This computer</b>.
           </li>
           <li>
-            Sign in with the account that has access. Check the selected workspace. Open the product selector
-            and choose <strong>Codex</strong>.
+            Make an empty <b>Agent practice</b> folder and open only that folder.
           </li>
           <li>
-            Start a new chat. Choose <strong>This computer</strong> under the location control. Create and
-            select an empty folder named <strong>Agent practice</strong>. GitHub is optional for this local
-            task.
-          </li>
-          <li>
-            Inspect the permissions control near the message box. Choose <strong>Ask for approval</strong> if
-            you want to handle approval requests yourself. Codex can still edit files in that folder without
-            asking.
+            Choose <b>Ask for approval</b> to review requests yourself. Codex can still edit files inside the
+            folder. <Link href="/codex/app">Find the controls</Link>
           </li>
         </ol>
         <Callout title="Check before you type">

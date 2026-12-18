@@ -1,3 +1,4 @@
+import { FilePath } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -19,6 +20,9 @@ export default function Page() {
       sources={['Claude project instructions', 'Claude Code best practices', 'Claude commands']}
       next={['/reference-files', 'Move specialist guidance into reference files']}
     >
+      <FilePath folders={['Agent practice']} file="AGENTS.md">
+        Start Claude Code here. In the terminal, check which files appear in /memory.
+      </FilePath>
       <section>
         <h2>Open the folder that contains AGENTS.md</h2>
         <p>

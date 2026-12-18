@@ -1,8 +1,8 @@
+import { TourShelf, PracticeFrame } from './tours';
 import Link from 'next/link';
 import { draftPrompt, filePrompt, reviewPrompt } from '@/lib/practice';
 import { CodeBlock } from './code-block';
 import { DocLink } from './lesson';
-import { Callout } from './callout';
 import { BriefTable } from './brief-table';
 import { BriefPreview } from './brief-preview';
 
@@ -19,44 +19,28 @@ export function PracticeFolder() {
   return (
     <>
       <p>
-        Use the account you were given. Make an empty folder named <strong>Agent practice</strong>. Open only
-        that folder in one app. Leave GitHub, email and add-ons disconnected.
+        Make an empty folder called <b>Agent practice</b>. Pick one app and watch how to open just that
+        folder.
       </p>
-      <div className="practice-paths">
-        <div data-tool="claude">
-          <h3>
-            <span className="sprite ember" aria-hidden />
-            Claude Code
-          </h3>
-          <p>
-            In Claude Desktop, select <strong>Code</strong>. Choose <strong>Local</strong>, then{' '}
-            <strong>Open folder</strong>. Select <strong>Manual</strong> to review proposed edits.
-          </p>
-          <p>
-            <Link href="/permissions">Check permissions</Link> ·{' '}
-            <DocLink name="Claude Desktop setup">Setup</DocLink>
-          </p>
-        </div>
-        <div data-tool="codex">
-          <h3>
-            <span className="sprite byte" aria-hidden />
-            Codex
-          </h3>
-          <p>
-            In ChatGPT desktop, select <strong>Codex</strong>. Choose <strong>This computer</strong> and your
-            folder. Even with <strong>Ask for approval</strong>, Codex can edit files inside it without
-            asking.
-          </p>
-          <p>
-            <Link href="/codex/approvals-sandbox">Check approvals</Link> ·{' '}
-            <DocLink name="ChatGPT desktop quickstart">Setup</DocLink>
-          </p>
-        </div>
-      </div>
+      <TourShelf lesson />
       <p>
-        Missing an option? Check the workspace and ask whoever gave you access. You can try the first prompt
-        in an ordinary chat. Local work can send relevant content to the service. Use fictional data here.
+        In Claude, use <Link href="/desktop-app">Code → Local → Manual</Link>. In ChatGPT, choose{' '}
+        <Link href="/codex/app">Codex → This computer</Link>. Even with Ask for approval, Codex can edit files
+        inside the folder.
       </p>
+      <details>
+        <summary>Don’t see the right option?</summary>
+        <p>
+          Check the workspace or ask whoever gave you access. See{' '}
+          <DocLink name="Claude Desktop setup">Claude setup</DocLink> or{' '}
+          <DocLink name="ChatGPT desktop quickstart">ChatGPT setup</DocLink>. You can try the first prompt in
+          an ordinary chat.
+        </p>
+        <p>
+          Local work can send relevant content to the service. Use the fictional data here and leave email,
+          shared drives and add-ons disconnected.
+        </p>
+      </details>
     </>
   );
 }
@@ -96,10 +80,10 @@ export function Practice() {
           file.
         </p>
         <CodeBlock title="Draft in chat">{draftPrompt}</CodeBlock>
-        <p>
-          Look for one decision, three actions and one open question. If a fact is wrong, point to its source
-          line and request that correction only.
-        </p>
+        <PracticeFrame scene="reply" title="Check the reply">
+          Expect one decision, three actions and one open question. If a fact is wrong, quote the source line
+          and ask for a correction.
+        </PracticeFrame>
       </section>
       <section id="file">
         <div className="step-time">
@@ -111,20 +95,20 @@ export function Practice() {
           is still <strong>Agent practice</strong>.
         </p>
         <CodeBlock title="Create the brief">{filePrompt}</CodeBlock>
-        <Callout variant="warn" title="If a permission request appears">
-          Check the path and action. Approve only the new brief. Decline a request to install software,
-          connect an account or write elsewhere. If you see no prompt, inspect what changed.
-        </Callout>
+        <PracticeFrame scene="write" title="Check the file list">
+          Expect only <b>brief.html</b>. Review any request before approving it. Decline installs, account
+          connections or edits elsewhere.
+        </PracticeFrame>
       </section>
       <section id="answer">
         <div className="step-time">
           <span className="step-number">04</span> 7 to 10 minutes
         </div>
         <h2>Check the actual brief</h2>
-        <p>
-          Find <code>brief.html</code> in the folder. Check it is the only new output. Double-click the file
-          and narrow the browser window. Can you read each row?
-        </p>
+        <PracticeFrame scene="brief" title="Open the saved file">
+          Double-click <b>brief.html</b> in the practice folder. Narrow the browser window. Can you read every
+          row?
+        </PracticeFrame>
         <p>
           <strong>Quick check.</strong> A draft says “We will launch on 15 January.” Do the notes support that
           sentence?

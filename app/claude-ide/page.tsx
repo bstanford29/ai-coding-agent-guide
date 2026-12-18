@@ -1,3 +1,4 @@
+import { EditorPicture } from '@/components/field-pictures';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { Callout } from '@/components/callout';
@@ -18,6 +19,7 @@ export default function Page() {
       sources={['Claude in VS Code', 'Claude in JetBrains', 'Claude permission modes']}
       next={['/agent-files', 'Check the project’s instructions']}
     >
+      <EditorPicture />
       <section>
         <h2>VS Code or Cursor</h2>
         <ol>

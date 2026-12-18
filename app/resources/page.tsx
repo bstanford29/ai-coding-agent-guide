@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 
@@ -23,6 +24,13 @@ export default function Page() {
       ]}
       next={['/day-1-wins', 'Return to the first exercise']}
     >
+      <Sequence
+        steps={[
+          ['screen', 'Find the control'],
+          ['link', 'Open the official guide'],
+          ['person', 'Check workspace access'],
+        ]}
+      />
       <section>
         <h2>Start or troubleshoot</h2>
         <p>

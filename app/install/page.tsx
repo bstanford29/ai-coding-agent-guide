@@ -1,3 +1,4 @@
+import { AppOpening } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -28,24 +29,20 @@ export default function Page() {
     >
       <section>
         <h2>Use the desktop app</h2>
+        <AppOpening tool="claude" />
+        <p>
+          Need the app? <DocLink name="Claude Desktop setup">Download Claude Desktop</DocLink>. Sign in with
+          your work account or the account you were given.
+        </p>
         <ol>
           <li>
-            Open Claude Desktop, or follow{' '}
-            <DocLink name="Claude Desktop setup">Anthropic’s desktop setup and download instructions</DocLink>
-            . Use the account and workspace that gave you access.
+            Select <b>Code</b>, then <b>Local</b> near the prompt.
           </li>
           <li>
-            Select <strong>Code</strong>. The desktop app includes Claude Code. Choose <strong>Local</strong>{' '}
-            in the environment menu. The menu can sit above or below the prompt.
+            Make an empty <b>Agent practice</b> folder and open only that folder.
           </li>
           <li>
-            Make a new empty folder called <strong>Agent practice</strong>. Select{' '}
-            <strong>Open folder</strong> and choose it. Leave personal documents, company drives and email out
-            of the exercise.
-          </li>
-          <li>
-            Choose <strong>Manual</strong> to review proposed edits. If the setting is missing, check your
-            organization’s policy and the visible mode.
+            Choose <b>Manual</b> to review proposed edits. <Link href="/desktop-app">Find the controls</Link>
           </li>
         </ol>
         <Callout title="Ready to start?">

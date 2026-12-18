@@ -1,3 +1,4 @@
+import { CloseUp } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -26,18 +27,23 @@ export default function Page() {
     >
       <section>
         <h2>Make the first task concrete</h2>
+        <CloseUp tool="codex" scene="product" title="Find Codex in ChatGPT">
+          Open the product menu at the top of the sidebar. Choose Codex to start a coding chat.{' '}
+          <Link className="guide-link" href="/codex/app">
+            Watch the walkthrough
+          </Link>
+        </CloseUp>
         <ol>
           <li>
-            Choose <strong>Codex</strong> in the product selector and <strong>This computer</strong> for the
-            working environment. Select an empty folder for practice.
+            Choose <strong>This computer</strong> and an empty practice folder.
           </li>
           <li>
-            Check <Link href="/codex/approvals-sandbox">who approves requests</Link>. The app can write to the
-            selected workspace even when you review approval requests.
+            Check <Link href="/codex/approvals-sandbox">permissions</Link>. Codex can write inside that folder
+            without asking.
           </li>
           <li>
-            Use the <Link href="/day-1-wins">brief exercise</Link>. Check the draft before asking for a file.
-            Open the result and verify it against the original notes.
+            Try the <Link href="/day-1-wins">brief exercise</Link>. Check the draft first, then open the saved
+            file.
           </li>
         </ol>
         <CodeBlock title="A one-minute trial in chat">{`Use only this sentence: “Mina will review the draft. No deadline was set.” Return the action, owner and date. Mark any unknown value. Do not use tools or edit anything.`}</CodeBlock>

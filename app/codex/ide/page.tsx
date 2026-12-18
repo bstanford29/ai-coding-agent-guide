@@ -1,3 +1,4 @@
+import { EditorPicture } from '@/components/field-pictures';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
@@ -19,6 +20,7 @@ export default function Page() {
       sources={['Codex in editors', 'Codex permission modes', 'Codex environments', 'Codex code review']}
       next={['/codex/web-cloud', 'Decide when to use the cloud']}
     >
+      <EditorPicture />
       <section>
         <h2>Open the right integration</h2>
         <CompareTable

@@ -1,0 +1,150 @@
+{
+  "claude-mac": {
+    "duration": 60.5,
+    "lines": [
+      {
+        "start": 0,
+        "text": "Start in Finder. In Documents, make an empty folder called Agent practice. This keeps your real files out of the exercise."
+      },
+      {
+        "start": 8.58,
+        "text": "Press Command and Space to open Spotlight. Type Claude, then press Return. Sign in if asked."
+      },
+      {
+        "start": 15.51,
+        "text": "In the sidebar, choose Code. Open the environment menu and select Local. Then open the folder menu and choose your practice folder."
+      },
+      {
+        "start": 23.58,
+        "text": "Check the folder name. Select Manual so you can review the proposed edit before Claude writes the file."
+      },
+      {
+        "start": 28.51,
+        "text": "Copy the first prompt from the lesson. It includes five meeting notes. Paste it here and send it. We only want a draft in the chat."
+      },
+      {
+        "start": 35.98,
+        "text": "Compare the reply with line 5. The team discussed a January launch, but nobody approved the date. Look for it under open questions."
+      },
+      {
+        "start": 44.54,
+        "text": "Now paste the second prompt into the same conversation. Read the proposed change. Approve it only if it creates the one file you requested."
+      },
+      {
+        "start": 51.88,
+        "text": "Return to Finder and double-click the saved file. Look for three actions, a room with no owner, and a launch date that still needs approval."
+      }
+    ]
+  },
+  "codex-mac": {
+    "duration": 63.0333,
+    "lines": [
+      {
+        "start": 0,
+        "text": "Start in Finder. In Documents, make an empty folder called Agent practice. This keeps your real files out of the exercise."
+      },
+      {
+        "start": 8.78,
+        "text": "Press Command and Space to open Spotlight. Type ChatGPT, then press Return. Sign in if asked."
+      },
+      {
+        "start": 15.54,
+        "text": "Open the menu at the top of the sidebar and select Codex. Start a new chat. Under Work in, choose This computer, then pick your practice folder."
+      },
+      {
+        "start": 24.28,
+        "text": "Check the folder name. Choose Ask for approval to review requests yourself. Codex can still write inside that folder without asking."
+      },
+      {
+        "start": 31.61,
+        "text": "Copy the first prompt from the lesson. It includes five meeting notes. Paste it here and send it. We only want a draft in the chat."
+      },
+      {
+        "start": 38.58,
+        "text": "Compare the reply with line 5. The team discussed a January launch, but nobody approved the date. Look for it under open questions."
+      },
+      {
+        "start": 46.21,
+        "text": "Now paste the second prompt into the same chat. When the work finishes, check the file list. You should see just one new file."
+      },
+      {
+        "start": 53.78,
+        "text": "Return to Finder and double-click the saved file. Look for three actions, a room with no owner, and a launch date that still needs approval."
+      }
+    ]
+  },
+  "claude-windows": {
+    "duration": 59.6,
+    "lines": [
+      {
+        "start": 0,
+        "text": "Press the Windows key and E to open File Explorer. In Documents, make an empty folder called Agent practice."
+      },
+      {
+        "start": 6.88,
+        "text": "Open Start and type Claude. Select the desktop app and sign in if asked."
+      },
+      {
+        "start": 11.31,
+        "text": "In the sidebar, choose Code. Open the environment menu and select Local. Then open the folder menu and choose your practice folder."
+      },
+      {
+        "start": 19.24,
+        "text": "Check the folder name. Select Manual so you can review the proposed edit before Claude writes the file."
+      },
+      {
+        "start": 24.11,
+        "text": "Copy the first prompt from the lesson. It includes five meeting notes. Paste it here and send it. We only want a draft in the chat."
+      },
+      {
+        "start": 31.48,
+        "text": "Compare the reply with line 5. The team discussed a January launch, but nobody approved the date. Look for it under open questions."
+      },
+      {
+        "start": 40.24,
+        "text": "Now paste the second prompt into the same conversation. Read the proposed change. Approve it only if it creates the one file you requested."
+      },
+      {
+        "start": 49.98,
+        "text": "Return to File Explorer and double-click the saved file. Look for three actions, a room with no owner, and a launch date that still needs approval."
+      }
+    ]
+  },
+  "codex-windows": {
+    "duration": 62.0667,
+    "lines": [
+      {
+        "start": 0,
+        "text": "Press the Windows key and E to open File Explorer. In Documents, make an empty folder called Agent practice."
+      },
+      {
+        "start": 7.34,
+        "text": "Open Start and type ChatGPT. Select the desktop app and sign in if asked."
+      },
+      {
+        "start": 13.58,
+        "text": "Open the menu at the top of the sidebar and select Codex. Start a new chat. Under Work in, choose This computer, then pick your practice folder."
+      },
+      {
+        "start": 22.58,
+        "text": "Check the folder name. Choose Ask for approval to review requests yourself. Codex can still write inside that folder without asking."
+      },
+      {
+        "start": 30.14,
+        "text": "Copy the first prompt from the lesson. It includes five meeting notes. Paste it here and send it. We only want a draft in the chat."
+      },
+      {
+        "start": 37.31,
+        "text": "Compare the reply with line 5. The team discussed a January launch, but nobody approved the date. Look for it under open questions."
+      },
+      {
+        "start": 45.28,
+        "text": "Now paste the second prompt into the same chat. When the work finishes, check the file list. You should see just one new file."
+      },
+      {
+        "start": 52.51,
+        "text": "Return to File Explorer and double-click the saved file. Look for three actions, a room with no owner, and a launch date that still needs approval."
+      }
+    ]
+  }
+}

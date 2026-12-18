@@ -7,9 +7,17 @@ A colleague has just received access to two coding tools. Give them one achievab
 | Choice | Why it fits | Tradeoff | How to check |
 | --- | --- | --- | --- |
 | 1. Start with a ten-minute task in a shared landscape. | Both apps can turn the same five notes into a brief. The action sits in open space with the two characters on opposite shores. D083 and D080 informed this placement. | Separate product workspaces offered more shortcuts above the fold. On a phone, they pushed the second tool below the first and asked the reader to choose before seeing a result. | At 320 pixels, both characters, the title and the start action must fit. Check that a reader can try the task with just one account. |
-| 2. Show the result and its evidence together. | The proposed date in line 5 is easy to mistake for a decision. Selecting the number highlights the actual source. D086 informed the relationship between the task and its output. | A preview-first split screen showed the answer immediately but assumed the reader had already chosen a workspace. The cover offers the preview on demand. | Trace all five numbers to their notes. On phones, select line 5 and return to the finished brief without losing the selection. |
-| 3. Keep the article local to its topic. | A reader checking permissions needs a few headings and the matching lesson in the other product. D047 suggested a short, named connection. Search still reaches the whole library. | A permanent list of all 48 pages made reference browsing convenient and crowded the first exercise. | Search for a setting, open it with Enter, switch tools and return. Try a miss, Escape, a narrow screen and a very long section title. |
+| 2. Show the result and its evidence together. | The proposed date in line 5 is easy to mistake for a decision. Selecting the number highlights the actual source. D086 informed the relationship between the task and its output. | A preview-first split screen showed the answer immediately but assumed the reader had already chosen a workspace. The examples section offers the preview on demand. | Trace all five numbers to their notes. On phones, select line 5 and return to the finished brief without losing the selection. |
+| 3. Keep the article local to its topic. | A reader checking permissions needs a few headings and the matching lesson in the other product. D047 suggested a short, named connection. Search still reaches the whole library. | A permanent list of every page made reference browsing convenient and crowded the first exercise. | Search for a setting, open it with Enter, switch tools and return. Try a miss, Escape, a narrow screen and a very long section title. |
 | 4. Give each tool a recognizable voice. | Claude Code has warm orange, serif headings and a walking character. Codex has cobalt, sans-serif headings and a terminal character. Shared lessons use violet and both figures. | A single typeface was quieter, but gave fewer cues when switching tools. | Confirm the product from text alone, then check title fit, long code, body contrast and the image edges in both themes. |
+
+## Desktop walkthroughs
+
+The guide begins with one decision. Watch an app or try the exercise. Mac and Windows readers can also open a dedicated setup lesson. Two covers keep both tools in view. A single featured player put the second app below the first screen on phones. A three-picture preview delayed the play button. Use those pictures at the steps where readers need them.
+
+Each movie starts in Finder or File Explorer. It follows the same practice folder, two prompts and saved brief. Keep the cursor and the selected control together during zooms. When the reader opens a still, jump to its chapter. Use original desktop reconstructions with fictional data, synthetic narration, selectable captions and a text transcript. No screen should require sound or autoplay to make sense.
+
+Use file trees to show location, two branches for independent tasks and a small editor view for one change. Keep the names and the expected result visible at phone width. Check keyboard playback, print, both themes, offline use and the transcript after changing a film.
 
 ## Art and type
 
@@ -28,5 +36,7 @@ Three compositions were compared with standard, long and narrow content. The typ
 - [D080, labeled wireframe](https://www.instagram.com/buildwithomar/reel/DfsgCbAiXDo/) paired a recognizable object with a short status. Each character travels with its product name.
 - [D047, linked nodes](https://www.instagram.com/maherjilani/reel/DfaY_zBvE88/) used short labels between related items. The equivalent lesson has one direct link.
 - [D086, project attachment](https://www.instagram.com/buildwithomar/reel/Df5TrcYCn9E/) showed a result close to the conversation. The brief stays next to its source material.
+
+The video review used the Commonplace collection in Design Director. [D093, marked control](https://www.instagram.com/uidesignmahsa/reel/Dg0fKYGNkko/) informed the close-ups of permission choices. [D043, corrected detail](https://www.instagram.com/buildwithomar/reel/DfVV9bwEYQ2/) informed the highlight on the proposed launch date. The D086 pairing returns in the last shot, where the reader opens the saved file.
 
 These observations are from individual frames. They give no evidence of how quickly a user learns or how the original interactions behave. The exercise is fictional. The guide is independent of both vendors.

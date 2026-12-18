@@ -1,3 +1,4 @@
+import { FilePath } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -74,6 +75,9 @@ export default function Page() {
       </section>
       <section>
         <h2>Optional personal default</h2>
+        <FilePath folders={['Home', '.codex']} file="config.toml">
+          This file affects your account. Try a setting in one session first.
+        </FilePath>
         <p>
           If you regularly inspect projects, the following example is for the top level of{' '}
           <code>~/.codex/config.toml</code>. A TOML file stores named settings. This affects your user account

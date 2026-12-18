@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { Callout } from '@/components/callout';
@@ -17,6 +18,13 @@ export default function Page() {
       sources={['OpenAI Docs MCP', 'Codex MCP', 'Plugins', 'Codex permission modes']}
       next={['/codex/git-github', 'Review code locally before using GitHub']}
     >
+      <Sequence
+        steps={[
+          ['terminal', 'Codex'],
+          ['link', 'OpenAI Docs server'],
+          ['proof', 'Verify the answer'],
+        ]}
+      />
       <section>
         <h2>What you’re connecting</h2>
         <p>

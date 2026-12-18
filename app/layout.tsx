@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './tours.css';
+import './pictures.css';
 import { SiteChrome } from '@/components/site-chrome';
 import { initTheme } from '@/lib/appearance';
 
 const title = 'Claude Code & Codex | Agent Field Guide';
 const description =
-  'Learn Claude Code and Codex with a ten-minute exercise, practical examples, and a guide to checking your work.';
+  'Watch Claude Code and Codex on Mac or Windows. Follow along with five sample notes and check the brief you make.';
 const image = {
   url: '/og-image.png',
   width: 1200,

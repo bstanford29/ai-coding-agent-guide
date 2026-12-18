@@ -1,3 +1,4 @@
+import { SplitWork } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -20,6 +21,12 @@ export default function Page() {
       sources={['Codex subagents', 'Codex best practices', 'Codex worktrees', 'Codex commands']}
       next={['/codex/worktrees', 'Separate parallel edits with worktrees']}
     >
+      <SplitWork
+        source="Brief and notes"
+        first="Check all three tasks"
+        second="Verify dates and owners"
+        review
+      />
       <section>
         <h2>Start with a finished file</h2>
         <p>

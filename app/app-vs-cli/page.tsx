@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { Callout } from '@/components/callout';
@@ -61,6 +62,14 @@ export default function Page() {
       </section>
       <section>
         <h2>Where the files live</h2>
+        <Sequence
+          steps={[
+            ['folder', 'This computer'],
+            ['screen', 'Separate worktree'],
+            ['cloud', 'Cloud workspace'],
+          ]}
+          choices
+        />
         <p>
           <strong>This computer.</strong> The tool uses files and commands on your machine. Your prompts,
           relevant file content and tool output may go to the provider for processing. Keep sensitive data out

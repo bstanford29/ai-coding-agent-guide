@@ -1,3 +1,4 @@
+import { SplitWork } from '@/components/field-pictures';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
@@ -17,6 +18,7 @@ export default function Page() {
       sources={['Codex worktrees', 'Codex environments']}
       next={['/codex/automations', 'Try a repeatable task safely']}
     >
+      <SplitWork source="One Git project" first="Folder A · Homepage" second="Folder B · Help text" />
       <section>
         <h2>Set up two independent changes</h2>
         <p>

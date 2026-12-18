@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
@@ -25,6 +26,13 @@ export default function Page() {
       ]}
       next={['/codex/agents-md', 'Check the AGENTS.md rules for this task']}
     >
+      <Sequence
+        steps={[
+          ['note', 'Three input rows'],
+          ['cloud', 'North 30 · South 15'],
+          ['check', 'Total 45'],
+        ]}
+      />
       <section>
         <h2>Try a task without a repository</h2>
         <ol>

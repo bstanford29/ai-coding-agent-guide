@@ -1,3 +1,4 @@
+import { EditorPicture } from '@/components/field-pictures';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
@@ -17,6 +18,7 @@ export default function Page() {
       sources={['Checkpoints', 'Claude reviews', 'Claude permission modes', 'Claude commands']}
       next={['/cost-plans', 'Check usage and cost']}
     >
+      <EditorPicture diff />
       <section>
         <h2>Start with a draft</h2>
         <p>

@@ -1,3 +1,4 @@
+import { SplitWork } from '@/components/field-pictures';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
@@ -17,6 +18,7 @@ export default function Page() {
       sources={['Claude worktrees', 'Claude Desktop']}
       next={['/automation', 'Test a repeatable task before scheduling it']}
     >
+      <SplitWork source="One Git project" first="Folder A · Checklist" second="Folder B · Help text" />
       <section>
         <h2>Do you need a second copy?</h2>
         <p>

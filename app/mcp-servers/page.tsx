@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { Callout } from '@/components/callout';
@@ -18,6 +19,13 @@ export default function Page() {
       sources={['Claude MCP quickstart', 'Claude MCP', 'Claude data use', 'Checkpoints']}
       next={['/git-integration', 'Inspect and review a local change']}
     >
+      <Sequence
+        steps={[
+          ['terminal', 'Claude Code'],
+          ['link', 'Docs server'],
+          ['proof', 'Check the source link'],
+        ]}
+      />
       <section>
         <h2>Decide whether you need a connection</h2>
         <p>

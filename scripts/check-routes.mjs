@@ -2,6 +2,8 @@ const baseUrl = process.argv[2] ?? process.env.BASE_URL ?? 'http://localhost:300
 
 const routes = [
   '/',
+  '/mac',
+  '/windows',
   '/choose',
   '/app-vs-cli',
   '/ide-setup',

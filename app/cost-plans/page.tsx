@@ -1,3 +1,4 @@
+import { Sequence } from '@/components/field-pictures';
 import { Lesson, DocLink } from '@/components/lesson';
 import { Callout } from '@/components/callout';
 import { CompareTable } from '@/components/compare-table';
@@ -24,6 +25,13 @@ export default function Page() {
       ]}
       next={['/skills', 'Turn a stable process into a skill']}
     >
+      <Sequence
+        steps={[
+          ['person', 'Confirm the account'],
+          ['terminal', 'Run /usage'],
+          ['receipt', 'Check paid extras'],
+        ]}
+      />
       <section>
         <h2>Find the relevant number</h2>
         <ol>

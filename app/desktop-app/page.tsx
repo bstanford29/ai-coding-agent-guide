@@ -1,13 +1,11 @@
+import { DesktopFilm, CloseUp } from '@/components/tours';
 import Link from 'next/link';
 import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
-import { CompareTable } from '@/components/compare-table';
-import { AppMockup, AppSidebar, AppTabs, AppDiff, AppMain } from '@/components/app-mockup';
 
 export const metadata = {
   title: 'Claude Code in the desktop app',
-  description:
-    'Find the controls that matter before you type. Which machine will work, which files can change and who will approve the change?',
+  description: 'See where to choose Code, open a local folder and review a proposed edit.',
 };
 
 export default function Page() {
@@ -25,82 +23,61 @@ export default function Page() {
       ]}
       next={['/terminal', 'Learn the terminal shortcuts']}
     >
-      <section>
-        <h2>Start a local session</h2>
-        <p>
-          In Claude Desktop, select <strong>Code</strong>. Choose <strong>Local</strong> and open the intended
-          folder. Depending on your layout, the environment selector can appear above or below the prompt.
-          Check the folder name and mode each time you start.
-        </p>
-        <AppMockup caption="Illustration · A local practice session. Control names and positions can vary by release.">
-          <div className="hidden @min-[640px]:flex">
-            <AppSidebar
-              sections={[
-                {
-                  title: 'Folders',
-                  items: [{ label: 'Agent practice', active: true }, { label: 'Sample dashboard' }],
-                },
-                { title: 'Sessions', items: [{ label: 'Intake form pilot', active: true }] },
-              ]}
-            />
-          </div>
-          <AppMain>
-            <AppTabs tabs={[{ label: 'Intake form pilot', status: 'ready' }]} />
-            <div className="p-5 space-y-4">
-              <div className="eyebrow">Code · Local</div>
-              <p className="text-white">
-                Create one file from the draft we checked. Keep the launch date open.
-              </p>
-              <div className="flex flex-wrap gap-2 text-xs">
-                <span className="rounded border border-border p-2">Agent practice</span>
-                <span className="rounded border border-border p-2 text-[var(--tier-a)]">Manual</span>
-              </div>
-            </div>
-          </AppMain>
-        </AppMockup>
-        <CompareTable
-          heading="Control"
-          leftHeader="What to look for"
-          rightHeader="Why it matters"
-          rows={[
-            {
-              label: 'Folder',
-              left: 'The exact location of your practice files.',
-              right: 'A similar folder name can point to a different copy.',
-            },
-            {
-              label: 'Mode',
-              left: 'Manual for reviewing proposed edits. Accept edits allows common changes. Auto can handle requests in the background.',
-              right: 'You may see a proposed change or a change that already happened.',
-            },
-            {
-              label: 'Worktree',
-              left: 'In a local Git repository, this switch starts off by default.',
-              right: 'A new tab alone does not create a separate working copy.',
-            },
-          ]}
-        />
+      <section id="watch">
+        <h2 className="sr-only">Desktop video</h2>
+        <DesktopFilm tool="claude" />
       </section>
-      <section>
-        <h2>Review the meaning of the change</h2>
-        <p>
-          Open the changes or diff view. A diff compares versions. Check the path and read both sides. In the
-          sample, line [5] does not support a confirmed launch date.
-        </p>
-        <AppMockup caption="Illustration · Compare the proposed correction with the original note before accepting it.">
-          <AppMain>
-            <AppDiff
-              filename="brief.html"
-              oldLines={[{ text: 'Launch confirmed for 15 January.', changed: true }]}
-              newLines={[{ text: '15 January proposed. Approval pending. [5]', changed: true }]}
-            />
-          </AppMain>
-        </AppMockup>
-        <p>
-          Open the actual brief locally. To show Claude a layout problem, attach a cropped screenshot without
-          private data. Confirm it appears in the composer and identify which width you tried.
-        </p>
-        <CodeBlock title="Ask for a visual check">{`Compare this screenshot with brief.html. Which action rows are visible? Does any deadline get cut off? Describe your evidence and wait before changing the file.`}</CodeBlock>
+      <section id="controls">
+        <h2>Find the controls</h2>
+        <CloseUp tool="claude" scene="product" title="Choose Code in Claude">
+          Open Claude Desktop and select <b>Code</b> at the top of the sidebar. Hover over a tab to see its
+          name if you only see icons.
+        </CloseUp>
+        <CloseUp tool="claude" scene="local" title="Choose Local">
+          Open the menu by the prompt. Choose <b>Local</b>, then <b>Open folder</b>. Select the empty{' '}
+          <b>Agent practice</b> folder. Your version may put the folder first.
+        </CloseUp>
+        <CloseUp tool="claude" scene="permission" title="Select Manual">
+          Check the mode near the prompt or in the + menu. <b>Manual</b> lets you review proposed edits. Some
+          actions may already be allowed.{' '}
+          <Link className="guide-link" href="/permissions">
+            Compare modes
+          </Link>
+        </CloseUp>
+      </section>
+      <section id="follow">
+        <h2>Follow along with five notes</h2>
+        <CloseUp tool="claude" scene="prompt" title="Paste the first prompt">
+          Copy{' '}
+          <Link className="guide-link" href="/day-1-wins#draft">
+            Draft in chat
+          </Link>
+          , paste it in the message box and send. The five notes are included.
+        </CloseUp>
+        <CloseUp tool="claude" scene="reply" title="Check the date">
+          Read line 5. The team discussed 15 January. If the draft treats that date as final, correct it in
+          the same chat.
+        </CloseUp>
+        <CloseUp tool="claude" scene="write" title="Review the proposed file">
+          Send{' '}
+          <Link className="guide-link" href="/day-1-wins#file">
+            Create the brief
+          </Link>
+          . If Claude asks, read the path and the proposed edit. Approve only the new <b>brief.html</b>.
+        </CloseUp>
+        <CloseUp tool="claude" scene="brief" title="Open the saved brief">
+          Double-click the file in Finder or File Explorer. Compare the three actions, owners and dates with
+          the{' '}
+          <Link className="guide-link" href="/day-1-wins#answer">
+            answer key
+          </Link>
+          .
+        </CloseUp>
+        <details>
+          <summary>Show Claude a layout issue</summary>
+          <p>Attach a cropped screenshot without private data and say which screen size you tried.</p>
+          <CodeBlock title="Ask for a visual check">{`Compare this screenshot with brief.html. Which action rows are visible? Does any deadline get cut off? Describe your evidence and wait before changing the file.`}</CodeBlock>
+        </details>
       </section>
       <section>
         <h2>Run two sessions without losing work</h2>

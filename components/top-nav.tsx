@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useTours } from './tours';
 import { Icon } from './icon';
 import { Browse } from './sidebar';
 
@@ -17,6 +18,7 @@ function changeTheme() {
 
 export function TopNav() {
   const path = usePathname();
+  const { os } = useTours();
   return (
     <header className="masthead">
       <div className="nav-wrap">
@@ -36,6 +38,9 @@ export function TopNav() {
             <span className="nav-pixel codex" aria-hidden />
             Codex
           </Link>
+          <Link className="video-link" href="/#tours">
+            <Icon name="play" size={15} /> Videos
+          </Link>
           <Browse className="all-link">
             All lessons <Icon name="down" size={15} />
           </Browse>
@@ -44,7 +49,7 @@ export function TopNav() {
           <Browse search className="find" label="Search lessons">
             <Icon name="search" size={17} />
             <span>Search</span>
-            <kbd>⌘ K</kbd>
+            <kbd>{os === 'windows' ? 'Ctrl K' : '⌘ K'}</kbd>
           </Browse>
           <button className="icon-btn night-switch" type="button" onClick={changeTheme}>
             <span className="in-day">
