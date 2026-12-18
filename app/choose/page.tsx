@@ -1,148 +1,102 @@
 import Link from 'next/link';
-import { PageHeader } from '@/components/page-header';
-import { Callout } from '@/components/callout';
+import { Lesson } from '@/components/lesson';
+import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
 import { DecisionGrid } from '@/components/decision-grid';
-import { ProductBadge } from '@/components/product-badge';
 
 export const metadata = {
-  title: 'Claude Code vs Codex',
-  description: 'A workflow-first decision guide for when to use Claude Code, Codex, or both.',
+  title: 'Claude Code or Codex?',
+  description:
+    'Start with the approved tool that can see the right material. For the practice brief, either one works.',
 };
 
-export default function ChoosePage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="ref"
-        title="Claude Code vs Codex"
-        subtitle="Pick the tool by workflow, not by brand loyalty. Most consulting teams should learn both and use the one that fits the moment."
-        lastValidated="2026-05-07"
-      />
-
-      <section className="space-y-5">
-        <Callout variant="info" title="The practical answer">
-          You can use both. Treat Claude Code as a strong local pair-programming and agent workflow environment, and
-          treat Codex as a coding agent that spans CLI, desktop app, IDE, and cloud/background work. The best setup is
-          usually one shared repo with clear instructions for both tools.
-        </Callout>
-
+    <Lesson
+      path="/choose"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={[
+        'Claude in the cloud',
+        'Codex Cloud',
+        'Claude Cowork',
+        'Files in ChatGPT',
+        'Claude Desktop setup',
+        'ChatGPT desktop quickstart',
+        'Codex permission modes',
+        'Claude Code best practices',
+        'Codex best practices',
+      ]}
+      next={['/app-vs-cli', 'Pick where the work should run']}
+    >
+      <section>
+        <h2>Choose by task</h2>
+        <CompareTable
+          heading="What you need"
+          leftHeader="A good starting point"
+          rightHeader="What to check"
+          rows={[
+            {
+              label: 'A question about a document',
+              left: 'Your approved ChatGPT or Claude chat with an attachment. For longer document work, try Cowork where available.',
+              right: 'Can it read every relevant page or slide? Ask for page numbers and check a claim.',
+            },
+            {
+              label: 'A local file or code change',
+              left: 'Open the folder in Claude Code or Codex. Use the desktop app if you already have it.',
+              right:
+                'Check the active folder, permissions and original files first. Review the saved output.',
+            },
+            {
+              label: 'A job away from this computer',
+              left: 'Use an approved Claude Code web or Codex cloud environment with a copy of the inputs.',
+              right: 'Confirm what it can access, how to get changes back and when the job must stop.',
+            },
+            {
+              label: 'A second opinion',
+              left: 'Wait for the writer to finish. Give a fresh reviewer the source and the actual output.',
+              right:
+                'Can the reviewer see the latest version? Can you share the input with a second service?',
+            },
+          ]}
+        />
+      </section>
+      <section>
+        <h2>Use one tool first</h2>
         <DecisionGrid
           items={[
             {
-              eyebrow: 'Use Claude Code when',
-              title: 'You want a tight local implementation loop',
-              body:
-                'Great for sitting in a repo, reading the code with the agent, making scoped edits, reviewing diffs, and iterating with local commands.',
+              eyebrow: 'Claude Code',
+              title: 'Open Code in Claude Desktop',
+              body: 'Choose Local, select the folder and check the mode. Manual lets you review proposed edits.',
+              href: '/install',
             },
             {
-              eyebrow: 'Use Codex when',
-              title: 'You want parallel or delegated agent work',
-              body:
-                'Great for background tasks, cloud handoff, IDE or app workflows, and running multiple agents across projects without living in one terminal.',
-            },
-            {
-              eyebrow: 'Use both when',
-              title: 'The work has discovery plus delivery',
-              body:
-                'Have one tool investigate or review while the other implements. For a client engagement, that gives you a writer, a reviewer, and a clean audit trail.',
-            },
-            {
-              eyebrow: 'Do not overthink it',
-              title: 'The prompt matters more than the logo',
-              body:
-                'Clear repo instructions, small tasks, reproducible commands, and verification evidence beat tool switching almost every time.',
+              eyebrow: 'Codex',
+              title: 'Select Codex in ChatGPT desktop',
+              body: 'Choose This computer, your folder and the approval setting. In-folder edits can happen without a prompt.',
+              href: '/codex/install',
             },
           ]}
         />
+        <p>
+          Workplace policy, the files available and your current usage matter more than a fixed ranking. You
+          can <Link href="/day-1-wins">try the same five notes</Link> with either app.
+        </p>
       </section>
-
-      <section className="mt-12 space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-2xl tracking-[-0.02em] text-white">
-          Decision guide by consulting workflow
-        </h2>
-        <CompareTable
-          leftHeader="Claude Code"
-          rightHeader="Codex"
-          rows={[
-            {
-              label: 'New client repo tour',
-              left: 'Use it to map the app locally, inspect files, and explain architecture while you keep the session focused.',
-              right: 'Use it to ask broad repo questions, spin off background research, or keep a parallel agent reading another subsystem.',
-            },
-            {
-              label: 'Bug fix with failing tests',
-              left: 'Strong default when you can reproduce the failure locally and want a careful edit-test loop.',
-              right: 'Strong default when you want the agent to attempt the fix in an isolated task and return evidence for review.',
-            },
-            {
-              label: 'Deck, report, or analysis support',
-              left: 'Useful when the codebase is the source of truth and you need local scripts, exports, or generated artifacts.',
-              right: 'Useful when the work spans files, apps, cloud tasks, or repeated automations around the analysis workflow.',
-            },
-            {
-              label: 'Frontend polish from screenshots',
-              left: 'Good for local implementation with screenshots and tight manual review.',
-              right: 'Good for app or IDE workflows with visual checks, parallel attempts, and cloud follow-up tasks.',
-            },
-            {
-              label: 'PR review before client delivery',
-              left: 'Use a fresh session or subagent to review the diff and flag risks before sending.',
-              right: 'Use Codex review or a delegated task to inspect the branch, cite evidence, and suggest fixes.',
-            },
-            {
-              label: 'Long backlog cleanup',
-              left: 'Best for one focused cleanup at a time, especially when local judgment matters.',
-              right: 'Best for many independent tasks: docs cleanup, issue triage, dead-code sweeps, or branch-specific review.',
-            },
-          ]}
-        />
+      <section>
+        <h2>When a second opinion helps</h2>
+        <p>
+          For a sensitive decision, reduce the input to what the reviewer is allowed to see. A fresh chat in
+          the same product may be enough. Two services can cost more and expose the material to another
+          provider.
+        </p>
+        <CodeBlock title="Review a finished deliverable">{`Read the attached source and final deliverable. Make no edits. Flag only claims the source contradicts or cannot support, and any required items that are missing. Cite the relevant passage and location. If a file was inaccessible, say so. Stop after the review.`}</CodeBlock>
+        <p>
+          Resolve disagreements against the original evidence. Keep one writer per file. For an example with a
+          known answer, use the <Link href="/demo">two-tool demo</Link>.
+        </p>
       </section>
-
-      <section className="mt-12 space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-2xl tracking-[-0.02em] text-white">
-          Simple examples
-        </h2>
-        <div className="grid gap-3">
-          <Example
-            badge={<ProductBadge product="claude" />}
-            title="Client asks: why did checkout conversion drop?"
-            body="Use Claude Code locally to inspect the checkout flow, analytics events, and recent changes. Ask it to produce file references, then patch the tracking bug in the same session."
-          />
-          <Example
-            badge={<ProductBadge product="codex" />}
-            title="Client asks: can you modernize these five old pages?"
-            body="Use Codex to split the work into parallel tasks or cloud/background runs, each with one page and a clear verification command."
-          />
-          <Example
-            badge={<ProductBadge product="shared" label="Both" />}
-            title="Client asks: prep a launch-readiness review by tomorrow"
-            body="Use one tool to inspect risks and another to implement fixes. Keep the final answer evidence-based: changed files, commands run, tests passed, and open risks."
-          />
-        </div>
-      </section>
-
-      <section className="mt-14 pt-8 border-t border-[var(--color-border)]">
-        <div className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.1em] uppercase text-[#555] mb-2">
-          Next
-        </div>
-        <Link
-          href="/app-vs-cli"
-          className="font-[family-name:var(--font-display)] font-bold text-lg text-white hover:text-[color:var(--color-primary)] transition-colors"
-        >
-          Compare app, CLI, IDE, and cloud surfaces &rarr;
-        </Link>
-      </section>
-    </>
-  );
-}
-
-function Example({ badge, title, body }: { badge: React.ReactNode; title: string; body: string }) {
-  return (
-    <div className="glass-card rounded-[var(--radius-lg)] p-5">
-      <div className="mb-3">{badge}</div>
-      <h3 className="font-[family-name:var(--font-display)] font-bold text-base text-white">{title}</h3>
-      <p className="mt-2 text-sm text-[#bbb] leading-relaxed">{body}</p>
-    </div>
+    </Lesson>
   );
 }

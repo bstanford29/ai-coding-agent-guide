@@ -1,59 +1,76 @@
-import Link from 'next/link';
-import { PageHeader } from '@/components/page-header';
+import { Lesson, DocLink } from '@/components/lesson';
+import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
-import { Callout } from '@/components/callout';
 import { CodexIdeMockup } from '@/components/codex-mockups';
+import { editPrompt } from '@/lib/practice';
 
 export const metadata = {
-  title: 'Codex IDE extension',
-  description: 'Codex in VS Code, Cursor, Windsurf, and JetBrains IDEs.',
+  title: 'Codex in your editor',
+  description:
+    'Use the editor to point at one function or paragraph. Keep the file, the proposed change and the check close together.',
 };
 
-export default function CodexIdePage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="A"
-        title="Codex in your IDE"
-        subtitle="Use Codex in the editor sidebar for local questions, targeted edits, and cloud delegation without leaving your code review flow."
-        lastValidated="2026-05-07"
-      />
-
-      <CodexIdeMockup />
-
-      <section className="mt-12">
+    <Lesson
+      path="/codex/ide"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={['Codex in editors', 'Codex permission modes', 'Codex environments', 'Codex code review']}
+      next={['/codex/web-cloud', 'Decide when to use the cloud']}
+    >
+      <section>
+        <h2>Open the right integration</h2>
         <CompareTable
-          leftHeader="Editor"
-          rightHeader="Setup note"
+          heading="Editor"
+          leftHeader="Open Codex"
+          rightHeader="If it is missing"
           rows={[
             {
-              label: 'VS Code',
-              left: 'Install the extension and sign in.',
-              right: 'Codex opens in the sidebar; use it next to your editor and terminal.',
-            },
-            {
-              label: 'Cursor / Windsurf',
-              left: 'Use the VS Code-style extension path.',
-              right: 'If the activity bar hides it, pin or reorganize the sidebar.',
+              label: 'VS Code, Cursor or Windsurf',
+              left: 'Install the Codex extension and select its sidebar icon.',
+              right: 'Try “Codex: Open Codex Sidebar” in the command palette. Check extension policy.',
             },
             {
               label: 'JetBrains',
-              left: 'Use the JetBrains integration path.',
-              right: 'Good for IntelliJ, PyCharm, WebStorm, Rider, and related IDEs.',
+              left: 'Open AI Chat and select Codex on a supported version.',
+              right: 'Check the JetBrains integration, your sign-in and available providers.',
+            },
+            {
+              label: 'Xcode',
+              left: 'Open the coding assistant, start a new chat and select Codex.',
+              right: 'Check the editor version and account support. Use the CLI or desktop if needed.',
             },
           ]}
         />
-        <Callout variant="tip" title="IDE vs CLI">
-          Use the IDE extension when the active editor state matters. Use the CLI when the shell, scripts, or repo-wide
-          command output is the center of gravity.
-        </Callout>
+        <p>
+          Follow <DocLink name="Codex in editors">the current editor-specific setup steps</DocLink>. The
+          sidebar extension and the integrations provided by JetBrains and Xcode have different controls.
+        </p>
       </section>
-
-      <section className="mt-14 pt-8 border-t border-[var(--color-border)]">
-        <Link href="/ide-setup" className="font-[family-name:var(--font-display)] font-bold text-lg text-white hover:text-[color:var(--color-primary)] transition-colors">
-          Compare Claude and Codex IDE setup &rarr;
-        </Link>
+      <section>
+        <h2>Choose a small target</h2>
+        <p>
+          Open a trusted sample, check your active permissions and save the file. Select the function that
+          produces an empty-state message. The selection gives Codex a starting point. It does not prevent
+          other file reads or writes.
+        </p>
+        <CodeBlock title="Explain selected lines">{`Name the file and range you can see. Explain what the selection displays for an empty list. Identify a test or say that you could not find one. Propose a one-line revision. Stop without changing anything.`}</CodeBlock>
+        <p>
+          Check the file and function. If the editor did not supply the selection, add it explicitly. When the
+          target is correct, authorize only the requested change.
+        </p>
+        <CodeBlock title="Apply the revision">{editPrompt}</CodeBlock>
+        <CodexIdeMockup />
       </section>
-    </>
+      <section>
+        <h2>Review what changed on disk</h2>
+        <p>
+          Inspect the file comparison and the test result. Open the empty view and confirm the wording. Check
+          unrelated local edits are still intact. If you move to cloud, confirm the remote task has the right
+          revision and any new source files it needs.
+        </p>
+      </section>
+    </Lesson>
   );
 }

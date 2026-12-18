@@ -1,51 +1,77 @@
-import { PageHeader } from '@/components/page-header';
+import Link from 'next/link';
+import { Lesson } from '@/components/lesson';
+import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
-import { Callout } from '@/components/callout';
 import { CodexAppAgentsMockup } from '@/components/codex-mockups';
+import { notes } from '@/lib/practice';
 
 export const metadata = {
-  title: 'Codex subagents',
-  description: 'Use Codex subagents for parallel investigation, implementation, and review.',
+  title: 'Split a review into two questions',
+  description:
+    'Use parallel helpers only when they can work independently. One can check coverage while another checks the evidence. The main conversation resolves disagreements.',
 };
 
-export default function CodexSubagentsPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="C"
-        title="Subagents"
-        subtitle="Subagents are useful when the work has independent questions or disjoint implementation lanes."
-        lastValidated="2026-05-07"
-      />
+    <Lesson
+      path="/codex/subagents"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={['Codex subagents', 'Codex best practices', 'Codex worktrees', 'Codex commands']}
+      next={['/codex/worktrees', 'Separate parallel edits with worktrees']}
+    >
+      <section>
+        <h2>Start with a finished file</h2>
+        <p>
+          Use the <Link href="/day-1-wins">fictional brief</Link>. Wait for the writer to finish. Make{' '}
+          <code>brief.html</code> and the original notes available in the same working folder or as
+          attachments. Give both reviewers a read-only task. Limit tool access where your workspace supports
+          it.
+        </p>
+        <CodeBlock title="Two separate checks">{`Use two read-only subagents to review the saved brief.html against the notes below. No edits, commands that change state or external actions.
 
-      <CodexAppAgentsMockup />
+1. Coverage: verify the decision, all three tasks and the open question. List any omission by line.
+2. Evidence: flag invented owners, deadlines or approvals. Quote the unsupported text and cite the source.
 
-      <section className="mt-12">
+If either reviewer lacks an input, report that gap. Wait for both, reconcile disagreements against the notes and give me one list of supported findings.
+
+${notes}`}</CodeBlock>
+        <CodexAppAgentsMockup />
+        <p>
+          A complete table can still have a wrong date. Check each finding against the source. If one helper
+          never opened the file, the review is incomplete.
+        </p>
+      </section>
+      <section>
+        <h2>When parallel work helps</h2>
         <CompareTable
-          leftHeader="Good subagent split"
-          rightHeader="Bad subagent split"
+          heading="Request"
+          leftHeader="Split?"
+          rightHeader="Reason"
           rows={[
             {
-              label: 'Research',
-              left: 'One agent reviews auth, one reviews billing, one reviews tests.',
-              right: 'Three agents all inspect the same file for the same bug.',
+              label: 'Check totals and verify citations in a completed report',
+              left: 'Yes, if both reviewers have the final file.',
+              right: 'The checks have different evidence and can run independently.',
             },
             {
-              label: 'Implementation',
-              left: 'Worker A owns UI files; Worker B owns route tests.',
-              right: 'Two agents edit the same component at once.',
+              label: 'Write a new report and review the version being edited',
+              left: 'Wait for the writer.',
+              right: 'The reviewer needs the final version.',
             },
             {
-              label: 'Review',
-              left: 'Spec reviewer then code-quality reviewer.',
-              right: 'Reviewer starts before the implementation is complete.',
+              label: 'Fix the same function in two chats',
+              left: 'Keep one writer.',
+              right: 'A second writer can overwrite a good change. Use separate copies for alternatives.',
             },
           ]}
         />
-        <Callout variant="warn" title="Subagents cost more">
-          They do extra model and tool work. Use them when parallelism or fresh context is worth the cost.
-        </Callout>
+        <p>
+          In local Codex clients, ask for delegation explicitly. Applicable project or skill instructions can
+          also request it. In the interactive CLI, <code>/subagents</code> can show active helpers. Confirm
+          which work actually ran. More helpers can use more time and allowance.
+        </p>
       </section>
-    </>
+    </Lesson>
   );
 }

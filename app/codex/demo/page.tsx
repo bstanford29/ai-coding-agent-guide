@@ -1,56 +1,91 @@
-import { PageHeader } from '@/components/page-header';
+import Link from 'next/link';
+import { Lesson } from '@/components/lesson';
+import { BriefTable, ReviewPractice } from '@/components/practice';
+import { CodeBlock } from '@/components/code-block';
 import { DemoStep } from '@/components/demo-step';
-import { CodexCliMockup, CodexCloudTaskMockup, CodexIdeMockup } from '@/components/codex-mockups';
+import { draftPrompt, filePrompt, inspectPrompt, editPrompt } from '@/lib/practice';
 
 export const metadata = {
-  title: 'Codex live demo',
-  description: 'A 30-minute Codex live demo script.',
+  title: 'Run the demo with Codex',
+  description:
+    'Make a one-page brief in front of the group. Demonstrate what changed and what you still need to check before you trust it.',
 };
 
-export default function CodexDemoPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="ref"
-        title="Codex live demo"
-        subtitle="A 30-minute script: CLI first, IDE second, cloud concept last."
-        lastValidated="2026-05-07"
-      />
-
-      <DemoStep
-        step={1}
-        timing="0-5 min"
-        title="Launch the CLI"
-        prompt="codex"
-        expected="Codex opens in the project and can summarize the repo before editing."
-      />
-      <CodexCliMockup />
-
-      <DemoStep
-        step={2}
-        timing="5-15 min"
-        title="Make one small local change"
-        prompt="Read the navigation files, suggest one copy improvement, run checks, and show me the diff."
-        expected="A narrow patch with a visible verification command."
-      />
-
-      <DemoStep
-        step={3}
-        timing="15-22 min"
-        title="Show IDE context"
-        prompt="Select a component and ask Codex what bug risks it sees."
-        expected="Codex uses editor context without a broad repo scan."
-      />
-      <CodexIdeMockup />
-
-      <DemoStep
-        step={4}
-        timing="22-30 min"
-        title="Explain cloud delegation"
-        prompt="@codex investigate why this test flakes and propose a PR."
-        expected="A background task should have repo, setup, scope, and review expectation."
-      />
-      <CodexCloudTaskMockup />
-    </>
+    <Lesson
+      path="/codex/demo"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={[
+        'Codex best practices',
+        'GitHub review',
+        'Codex Cloud',
+        'ChatGPT desktop quickstart',
+        'Codex permission modes',
+        'Codex environments',
+      ]}
+      next={['/demo', 'Run the full two-tool walkthrough']}
+    >
+      <section>
+        <h2>What to have ready</h2>
+        <p>
+          Open an approved ChatGPT desktop workspace and select Codex. Choose <strong>This computer</strong>{' '}
+          and a new empty <strong>Agent practice</strong> folder. Close private windows, hide notifications
+          and check the <Link href="/codex/approvals-sandbox">permission control</Link>. No connected
+          repository is required.
+        </p>
+      </section>
+      <section>
+        <h2>First ten minutes</h2>
+        <DemoStep
+          step={1}
+          timing="0 to 3 minutes"
+          title="Ask for the draft only"
+          prompt={draftPrompt}
+          expected="The draft has one decision, three actions and a question. It leaves two deadlines and one owner unresolved."
+          branch="If the tool tries to use a service, decline and use just the five lines in chat."
+        />
+        <DemoStep
+          step={2}
+          timing="3 to 6 minutes"
+          title="Request the actual file"
+          prompt={filePrompt}
+          expected="Show brief.html in the selected folder. Check the changed file list. Ask why you might see an edit without a prompt."
+          branch="If access is read-only, show the draft. Ask the workspace owner about write access before trying another location."
+        />
+        <DemoStep
+          step={3}
+          timing="6 to 10 minutes"
+          title="Read the result together"
+          expected="Open the brief. Check each row against the source. Ask what is wrong with the claim that launch day is confirmed."
+        >
+          <BriefTable />
+          <p>
+            Line [5] leaves 15 January unapproved. Narrow the browser window and check each column remains
+            readable.
+          </p>
+        </DemoStep>
+      </section>
+      <section>
+        <h2>Optional second opinion</h2>
+        <ReviewPractice />
+      </section>
+      <section>
+        <h2>Only if the group wants a code example</h2>
+        <p>
+          Open a trusted sample project with an empty-list test. Select the component in your{' '}
+          <Link href="/codex/ide">editor</Link>. Ask for the location first. Wait for the answer before asking
+          for a real edit.
+        </p>
+        <CodeBlock title="Inspect">{inspectPrompt}</CodeBlock>
+        <CodeBlock title="Implement and check">{editPrompt}</CodeBlock>
+        <p>
+          Show the actual diff, test and application. A cloud follow-up needs the right inputs in the remote
+          environment. A GitHub review mention posts a real comment. Explain{' '}
+          <Link href="/codex/git-github">where reviews appear</Link> without tagging anyone in the demo.
+        </p>
+      </section>
+    </Lesson>
   );
 }

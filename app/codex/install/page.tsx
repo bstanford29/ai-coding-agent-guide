@@ -1,87 +1,127 @@
 import Link from 'next/link';
-import { PageHeader } from '@/components/page-header';
+import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
-import { CompareTable } from '@/components/compare-table';
 import { Callout } from '@/components/callout';
-import { CodexCliMockup, CodexAppProjectMockup, CodexIdeMockup } from '@/components/codex-mockups';
+import { CompareTable } from '@/components/compare-table';
 
 export const metadata = {
-  title: 'Install Codex',
-  description: 'Install Codex CLI, desktop app, and IDE extension.',
+  title: 'Set up Codex',
+  description:
+    'Choose one way in. For your first local task, use Codex in the ChatGPT desktop app with the account you were given.',
 };
 
-export default function CodexInstallPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="A"
-        title="Install Codex"
-        subtitle="Set up the terminal, desktop app, and IDE extension. Use the CLI for the first local smoke test."
-        lastValidated="2026-05-07"
-      />
-
-      <section className="space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-xl text-white">Option 1 - CLI</h2>
-        <p className="text-[#bbb] leading-relaxed">
-          Install the Codex CLI globally, open a project folder, and run <code>codex</code>. First launch prompts you
-          to sign in with a ChatGPT account or API key.
+    <Lesson
+      path="/codex/install"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={[
+        'ChatGPT desktop quickstart',
+        'Codex environments',
+        'Codex CLI',
+        'Codex sign-in',
+        'ChatGPT desktop',
+        'Codex permission modes',
+        'Codex approvals and sandbox',
+      ]}
+      next={['/codex/approvals-sandbox', 'Check what Codex can do']}
+    >
+      <section>
+        <h2>Start in ChatGPT desktop</h2>
+        <ol>
+          <li>
+            Open the app or use{' '}
+            <DocLink name="ChatGPT desktop">
+              OpenAI’s ChatGPT downloads for Mac, Windows and supported Linux systems
+            </DocLink>
+            . Check the <DocLink name="ChatGPT desktop quickstart">step-by-step quickstart</DocLink> if the
+            layout differs.
+          </li>
+          <li>
+            Sign in with the account that has access. Check the selected workspace. Open the product selector
+            and choose <strong>Codex</strong>.
+          </li>
+          <li>
+            Start a new chat. Choose <strong>This computer</strong> under the location control. Create and
+            select an empty folder named <strong>Agent practice</strong>. GitHub is optional for this local
+            task.
+          </li>
+          <li>
+            Inspect the permissions control near the message box. Choose <strong>Ask for approval</strong> if
+            you want to handle approval requests yourself. Codex can still edit files in that folder without
+            asking.
+          </li>
+        </ol>
+        <Callout title="Check before you type">
+          You should see Codex, the local computer and the practice folder. If a control is missing, confirm
+          your workspace, app version and administrator settings. Stop if the selected folder contains real
+          work.
+        </Callout>
+        <p>
+          Ready? Use the <Link href="/day-1-wins">fictional meeting notes</Link>. The first prompt asks only
+          for a reply.
         </p>
-        <CodeBlock title="Install and launch">{`npm i -g @openai/codex
-cd ~/your-project
-codex`}</CodeBlock>
-        <CodexCliMockup />
       </section>
-
-      <section className="mt-12 space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-xl text-white">Option 2 - Desktop app</h2>
-        <p className="text-[#bbb] leading-relaxed">
-          Use the Codex app when you want a visual command center: project history, parallel threads, review panes,
-          local/worktree/cloud modes, automations, and Git flows in one window.
-        </p>
-        <CodexAppProjectMockup />
-      </section>
-
-      <section className="mt-12 space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-xl text-white">Option 3 - IDE extension</h2>
-        <p className="text-[#bbb] leading-relaxed">
-          Use the IDE extension for editor-native context. Current official docs list VS Code, VS Code forks such as
-          Cursor and Windsurf, and JetBrains IDEs.
-        </p>
-        <CodexIdeMockup />
-      </section>
-
-      <section className="mt-12">
+      <section>
+        <h2>Choose a different interface only if it helps</h2>
         <CompareTable
+          heading="Where"
           leftHeader="Start here"
-          rightHeader="Use it when"
+          rightHeader="First check"
           rows={[
             {
-              label: 'CLI',
-              left: 'Fastest install and easiest smoke test',
-              right: 'You want Codex local, scriptable, and close to Git/test commands.',
+              label: 'Editor',
+              left: 'Use the Codex extension or your editor’s built-in integration.',
+              right: 'Select one function and ask for a read-only explanation.',
             },
             {
-              label: 'App',
-              left: 'Best visual onboarding path',
-              right: 'You want multiple threads, worktrees, review panes, and automations.',
+              label: 'Command line',
+              left: 'Use the standalone installer for your OS or an approved package manager.',
+              right: 'Check the version, then start a session inside a trusted practice folder.',
             },
             {
-              label: 'IDE',
-              left: 'Best editor-context path',
-              right: 'You want selected text, active file context, and cloud handoff from the sidebar.',
+              label: 'Cloud',
+              left: 'Use an available hosted environment for a remote task.',
+              right: 'Check the inputs, repository access if needed and how you will review the result.',
             },
           ]}
         />
-        <Callout variant="tip" title="First verification">
-          After install, ask Codex to read the repo and explain the test commands before you ask it to edit anything.
-        </Callout>
+        <p>
+          See <Link href="/codex/ide">editor instructions</Link>,{' '}
+          <Link href="/codex/web-cloud">cloud setup</Link> or{' '}
+          <DocLink name="Codex CLI">OpenAI’s current terminal installers</DocLink>.
+        </p>
+        <details>
+          <summary>Use the terminal instead</summary>
+          <p>
+            If your environment already uses npm, this is one alternative to the standalone installer. Use
+            only one method.
+          </p>
+          <CodeBlock
+            kind="terminal"
+            title="Optional npm installation"
+          >{`npm install -g @openai/codex`}</CodeBlock>
+          <CodeBlock kind="terminal" title="Check the installed version">{`codex --version`}</CodeBlock>
+          <p>
+            In the selected folder, start a restricted inspection session. Follow the sign-in prompts. Decline
+            any request to widen access during the inspection.
+          </p>
+          <CodeBlock
+            kind="terminal"
+            title="Start with writes restricted"
+          >{`codex --sandbox read-only --ask-for-approval on-request`}</CodeBlock>
+        </details>
       </section>
-
-      <section className="mt-14 pt-8 border-t border-[var(--color-border)]">
-        <Link href="/codex/first-session" className="font-[family-name:var(--font-display)] font-bold text-lg text-white hover:text-[color:var(--color-primary)] transition-colors">
-          Run your first Codex session &rarr;
-        </Link>
+      <section>
+        <h2>Which sign-in?</h2>
+        <p>
+          Start with <strong>Sign in with ChatGPT</strong> when your workspace provided access. Some features
+          require that sign-in. API-key use is billed separately through the API account. Keep keys out of
+          chats and project files. Check <Link href="/codex/cost-plans">your usage</Link> before changing
+          plans.
+        </p>
       </section>
-    </>
+    </Lesson>
   );
 }

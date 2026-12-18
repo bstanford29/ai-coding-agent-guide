@@ -1,139 +1,96 @@
 import Link from 'next/link';
-import { PageHeader } from '@/components/page-header';
-import { Callout } from '@/components/callout';
+import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
 import { CompareTable } from '@/components/compare-table';
-import { DecisionGrid } from '@/components/decision-grid';
-import { CodexIdeMockup } from '@/components/codex-mockups';
 
 export const metadata = {
-  title: 'IDE setup',
-  description: 'How to use Claude Code and Codex from VS Code, forks, JetBrains IDEs, and IDE terminals.',
+  title: 'Use the editor you already have',
+  description:
+    'A code editor lets you select text, open a chat and inspect changes side by side. You can complete the first lesson without installing an editor.',
 };
 
-export default function IdeSetupPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="ref"
-        title="IDE setup for Claude Code and Codex"
-        subtitle="Use the IDE when editor context, native diffs, diagnostics, and selection sharing matter. Fall back to the CLI in the integrated terminal when support is unclear."
-        lastValidated="2026-05-07"
-      />
-
-      <section className="space-y-5">
-        <Callout variant="info" title="Safe baseline">
-          Both tools work from an IDE integrated terminal as long as the terminal starts in the project root. Dedicated
-          IDE integrations add convenience, but the terminal fallback is the lowest-risk setup for mixed teams.
-        </Callout>
-      </section>
-
-      <section className="mt-10 space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-2xl tracking-[-0.02em] text-white">
-          Claude Code in IDEs
-        </h2>
-        <p className="text-[#bbb] leading-relaxed">
-          Claude Code works in any IDE that has a terminal. For VS Code and common VS Code forks, run Claude Code from
-          the integrated terminal. Dedicated integrations can provide IDE diff viewing, selection context, file
-          references, and diagnostics sharing. JetBrains IDE support is available through the Claude Code plugin path.
-        </p>
-        <CodeBlock title="VS Code, Cursor, Windsurf, or VSCodium integrated terminal">{`cd /path/to/project
-claude`}</CodeBlock>
-        <p className="text-[#bbb] leading-relaxed">
-          If Claude Code is already running in an external terminal, use <code className="text-[color:var(--color-primary)]">/ide</code>{' '}
-          to connect that session to the IDE and enable the integration features for the current project.
-        </p>
-        <CodeBlock title="External terminal connected to an IDE">{`cd /path/to/project
-claude
-
-/ide`}</CodeBlock>
-      </section>
-
-      <section className="mt-12 space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-2xl tracking-[-0.02em] text-white">
-          Codex in IDEs
-        </h2>
-        <p className="text-[#bbb] leading-relaxed">
-          Codex has separate CLI, app, IDE, and cloud surfaces. Current OpenAI guidance presents the Codex IDE
-          extension for VS Code and common VS Code forks such as Cursor and Windsurf. Codex is also available in
-          JetBrains IDE workflows through JetBrains AI Assistant on supported versions. Availability can depend on
-          account, workspace policy, IDE version, and plugin version, so verify inside the specific IDE.
-        </p>
-        <CodexIdeMockup />
-        <CodeBlock title="Fallback that works in any IDE terminal">{`cd /path/to/project
-codex`}</CodeBlock>
-      </section>
-
-      <section className="mt-12 space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-2xl tracking-[-0.02em] text-white">
-          Which IDE path to use
-        </h2>
+    <Lesson
+      path="/ide-setup"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={[
+        'Claude in VS Code',
+        'Claude in JetBrains',
+        'Codex in editors',
+        'Codex permission modes',
+        'Claude permission modes',
+      ]}
+      next={['/agent-files', 'Share project instructions between tools']}
+    >
+      <section>
+        <h2>Find the right integration</h2>
         <CompareTable
+          heading="Editor"
           leftHeader="Claude Code"
           rightHeader="Codex"
           rows={[
             {
-              label: 'VS Code',
-              left: 'Run `claude` from the integrated terminal. If needed, use `/ide` from an external terminal to connect.',
-              right: 'Use the Codex IDE extension when available, or run `codex` from the integrated terminal.',
-            },
-            {
-              label: 'Cursor',
-              left: 'Use the VS Code-family path: integrated terminal first, with IDE features when detected.',
-              right: 'Use the VS Code-compatible extension path when available, or the integrated terminal fallback.',
+              label: 'VS Code or Cursor',
+              left: 'Install the Claude Code extension. Open its chat panel and sign in. The panel includes its own copy of Claude Code.',
+              right:
+                'Install the Codex extension. Select the Codex icon or run “Codex: Open Codex Sidebar” from the command palette.',
             },
             {
               label: 'Windsurf',
-              left: 'Use the VS Code-family path if the matching command and extension install correctly.',
-              right: 'Use Codex IDE support where available. If extension behavior lags, run the CLI in the terminal.',
+              left: 'Check extension support in your editor. The integrated terminal works with an installed Claude CLI.',
+              right: 'Use the Codex extension and open its sidebar.',
             },
             {
-              label: 'JetBrains',
-              left: 'Use the Claude Code JetBrains plugin path or run `claude` inside the IDE terminal from the project root.',
-              right: 'Use Codex through supported JetBrains AI Assistant workflows when available, or run `codex` in the IDE terminal.',
+              label: 'JetBrains editors',
+              left: 'Install the Claude Code plugin and the Claude command-line tool. Open the plugin in a supported project.',
+              right: 'Open AI Chat and choose Codex where available. JetBrains manages this integration.',
+            },
+            {
+              label: 'Xcode',
+              left: 'For projects you trust, open the same folder in Claude Desktop or the terminal.',
+              right: 'Open the coding assistant, start a new chat and choose Codex on supported versions.',
             },
           ]}
         />
+        <p>
+          Use the vendor’s setup steps for <DocLink name="Claude in VS Code">Claude in VS Code</DocLink>,{' '}
+          <DocLink name="Claude in JetBrains">Claude in JetBrains</DocLink> or{' '}
+          <DocLink name="Codex in editors">Codex in your editor</DocLink>. If your organization manages
+          extensions, check which ones it permits.
+        </p>
       </section>
-
-      <section className="mt-12 space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-2xl tracking-[-0.02em] text-white">
-          Setup checks
-        </h2>
-        <DecisionGrid
-          items={[
-            {
-              title: 'Start from the project root',
-              body:
-                'The agent should see the same repository root as the IDE. This avoids missing files, wrong relative paths, and confusing diffs.',
-            },
-            {
-              title: 'Confirm the command is on PATH',
-              body:
-                'For VS Code-family IDEs, make sure the IDE command and the agent CLI command are available in the integrated terminal.',
-            },
-            {
-              title: 'Use native diffs for risky edits',
-              body:
-                'If a change is client-visible, prefer an IDE or app diff view over scanning a long terminal patch.',
-            },
-            {
-              title: 'Fallback without drama',
-              body:
-                'If extension install, account auth, or JetBrains availability is unclear, run the CLI in the IDE terminal and keep moving.',
-            },
-          ]}
-        />
+      <section>
+        <h2>Check the connection before editing</h2>
+        <ol>
+          <li>
+            Open a trusted example, check the active workspace and save the file. Select a single function or
+            paragraph.
+          </li>
+          <li>
+            Check the agent’s mode and the selected file shown in the chat. A selection directs attention.
+            Permissions control access.
+          </li>
+          <li>
+            Send the question below. Check its answer against the visible lines. If it guessed, attach the
+            selection explicitly or check the plugin.
+          </li>
+        </ol>
+        <CodeBlock title="Check a selection">{`In this chat, identify the file and summarize just the selected lines. Name one assumption and the evidence for it. If you cannot see my selection, stop and say so. Do not edit files or run commands.`}</CodeBlock>
       </section>
-
-      <section className="mt-14 pt-8 border-t border-[var(--color-border)]">
-        <Link
-          href="/agent-files"
-          className="font-[family-name:var(--font-display)] font-bold text-lg text-white hover:text-[color:var(--color-primary)] transition-colors"
-        >
-          Agent files: CLAUDE.md and AGENTS.md &rarr;
-        </Link>
+      <section>
+        <h2>When the panel is missing</h2>
+        <p>
+          An editor’s integrated terminal is a command window inside the editor. If the command-line tool is
+          installed, you can run <code>claude</code> or <code>codex</code> there. Check the folder first. A
+          terminal session may need an explicit file path.
+        </p>
+        <p>
+          Continue with <Link href="/claude-ide">Claude editor setup</Link> or{' '}
+          <Link href="/codex/ide">Codex editor setup</Link> for a worked example.
+        </p>
       </section>
-    </>
+    </Lesson>
   );
 }

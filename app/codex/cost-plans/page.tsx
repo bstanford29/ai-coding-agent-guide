@@ -1,49 +1,94 @@
-import { PageHeader } from '@/components/page-header';
-import { CompareTable } from '@/components/compare-table';
+import { Lesson, DocLink } from '@/components/lesson';
 import { Callout } from '@/components/callout';
+import { CompareTable } from '@/components/compare-table';
 
 export const metadata = {
-  title: 'Codex cost and plans',
-  description: 'Understand Codex access, usage hygiene, and cost-aware workflows.',
+  title: 'Check Codex access and usage',
+  description:
+    'Your workspace, sign-in method and plan determine what is available. Start with a small task and check the remaining allowance before delegating more work.',
 };
 
-export default function CodexCostPlansPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="ref"
-        title="Cost and plans"
-        subtitle="Treat exact limits as volatile. Teach habits that reduce waste regardless of plan."
-        lastValidated="2026-05-07"
-      />
-
-      <section className="space-y-5">
+    <Lesson
+      path="/codex/cost-plans"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={[
+        'OpenAI pricing',
+        'Codex sign-in',
+        'ChatGPT product update',
+        'Long-running work',
+        'Codex scheduled tasks',
+        'Codex CLI',
+        'Codex plan access',
+      ]}
+      next={['/codex/tips-mistakes', 'Recover a task that went off course']}
+    >
+      <section>
+        <h2>Check the account you are actually using</h2>
+        <ol>
+          <li>
+            Confirm the selected account and organization. A personal plan and a work seat may have different
+            tools and rules.
+          </li>
+          <li>
+            For ChatGPT sign-in, open <strong>Settings → Usage</strong> where available. Look for remaining
+            allowance, reset times and any extra usage options. In the terminal, <code>/status</code> can help
+            identify the session.
+          </li>
+          <li>
+            Check <DocLink name="OpenAI pricing">current plan and usage information</DocLink>. If your
+            workspace manages access, ask the owner about restrictions before changing plans.
+          </li>
+        </ol>
+        <p>
+          As the combined ChatGPT and Codex allowance rolls out, eligible plans can share usage. Check your
+          own usage view. Do not assume a fixed number of messages or a separate pool for every app.
+        </p>
+      </section>
+      <section>
+        <h2>What counts?</h2>
         <CompareTable
-          leftHeader="Cost driver"
-          rightHeader="Habit"
+          heading="Access or task"
+          leftHeader="Where to look"
+          rightHeader="Before you continue"
           rows={[
             {
-              label: 'Context size',
-              left: 'Large repos, pasted logs, and broad prompts increase work.',
-              right: 'Point Codex at the exact files or failure output.',
+              label: 'ChatGPT sign-in',
+              left: 'Current workspace and Settings → Usage.',
+              right: 'Compare a small task with the remaining allowance. Check the reset time.',
             },
             {
-              label: 'Parallel agents',
-              left: 'Subagents multiply model and tool usage.',
-              right: 'Use them only for independent lanes.',
+              label: 'API key',
+              left: 'OpenAI Platform usage and billing for the API organization.',
+              right: 'API calls are billed separately. Some product features require a ChatGPT login.',
             },
             {
-              label: 'Cloud tasks',
-              left: 'Background tasks can keep working while you are away.',
-              right: 'Constrain the ask, expected output, and review boundary.',
+              label: 'A long run or several subagents',
+              left: 'Usage before and after the task, including any related runs.',
+              right: 'Define an end condition. Stop unnecessary parallel work.',
+            },
+            {
+              label: 'Scheduled work',
+              left: 'Task history and the billing context of the account that runs it.',
+              right: 'Test manually and review the next run. Pause if it creates little value.',
             },
           ]}
         />
-        <Callout variant="info" title="Plan wording">
-          Use official pricing pages for current plan inclusion and limits. Do not hardcode message counts in training
-          material.
+      </section>
+      <section>
+        <h2>Example · Decide on a second review</h2>
+        <p>
+          For a three-row brief, a manual comparison may be fastest. For a month of reports, try a single
+          review on one fictional example. Record what it caught, whether you could verify the finding and the
+          usage change. Only scale up if that extra check is worth repeating.
+        </p>
+        <Callout title="Before adding credits">
+          A missing option can mean a rollout or administrator restriction. Verify the cause first. Additional
+          paid usage needs the account owner’s approval.
         </Callout>
       </section>
-    </>
+    </Lesson>
   );
 }

@@ -9,12 +9,12 @@ export interface DecisionItem {
 
 export function DecisionGrid({ items }: { items: DecisionItem[] }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 my-5">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 my-5">
       {items.map((item) => {
         const content = (
           <>
             {item.eyebrow && (
-              <div className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.12em] uppercase text-[#555] mb-2">
+              <div className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.12em] uppercase text-[#96caca] mb-2">
                 {item.eyebrow}
               </div>
             )}

@@ -1,66 +1,79 @@
-import { PageHeader } from '@/components/page-header';
+import Link from 'next/link';
+import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
-import { CompareTable } from '@/components/compare-table';
 import { AgentsMdPreview } from '@/components/codex-mockups';
 
 export const metadata = {
-  title: 'Codex AGENTS.md',
-  description: 'Use AGENTS.md to give Codex durable project instructions.',
+  title: 'How Codex reads AGENTS.md',
+  description:
+    'Keep one short set of rules close to the work. The folder you start in determines which project instructions can apply.',
 };
 
-export default function CodexAgentsMdPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="B"
-        title="AGENTS.md"
-        subtitle="Codex reads layered instruction files before work: global guidance, then project guidance from the repo root down to the working directory."
-        lastValidated="2026-05-07"
-      />
-
-      <AgentsMdPreview />
-
-      <section className="mt-12">
-        <CodeBlock title="Starter AGENTS.md">{`# Repository Instructions
-
-## Project Shape
-- Framework: Next.js App Router
-- Package manager: npm
-- Main app directory: app/
-
-## Commands
-- Build: npm run build
-- Lint: npm run lint
-
-## Working Rules
-- Read before editing.
-- Keep changes scoped.
-- Run checks before declaring done.`}</CodeBlock>
+    <Lesson
+      path="/codex/agents-md"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={['Codex project instructions', 'Codex best practices']}
+      next={['/codex/config', 'Choose session or project settings']}
+    >
+      <section>
+        <h2>Trace a session from home to the working folder</h2>
+        <ol>
+          <li>
+            <strong>Personal first.</strong> In the Codex home directory, normally <code>~/.codex</code>,
+            Codex uses the first nonempty file from <code>AGENTS.override.md</code> and <code>AGENTS.md</code>
+            .
+          </li>
+          <li>
+            <strong>Project next.</strong> Codex walks from the project root toward where you started. If it
+            cannot find a root it checks the working folder. Within each directory it checks the override,
+            then the regular file, then configured fallback names. It includes at most one file per directory.
+          </li>
+          <li>
+            <strong>Nearby rules last.</strong> A more specific instruction can override an earlier one. The
+            combined size limit can also exclude text. Keep files short.
+          </li>
+        </ol>
+        <AgentsMdPreview />
       </section>
+      <section>
+        <h2>Example · Two folders, two sets of checks</h2>
+        <CodeBlock kind="example" title="Illustrative project tree">{`sample-guide/
+  AGENTS.md
+  reports/
+    AGENTS.md
+    AGENTS.override.md
+    weekly.md`}</CodeBlock>
+        <p>
+          Start in <code>sample-guide/reports</code>. With nonempty files in this example, Codex reads the
+          root file and the reports override. The regular reports file is skipped. Starting at the root gives
+          a different initial set. This example illustrates precedence. You rarely need an override.
+        </p>
+        <CodeBlock kind="file" title="Example root AGENTS.md for this guide">{`# Guide changes
 
-      <section className="mt-12">
-        <CompareTable
-          leftHeader="Instruction level"
-          rightHeader="What belongs there"
-          rows={[
-            {
-              label: 'Global',
-              left: '~/.codex/AGENTS.md or override file',
-              right: 'Personal working preferences that apply everywhere.',
-            },
-            {
-              label: 'Repo root',
-              left: 'AGENTS.md at the Git root',
-              right: 'Project shape, commands, test policy, and review expectations.',
-            },
-            {
-              label: 'Nested directory',
-              left: 'AGENTS.md or override near specialized code',
-              right: 'Rules for one package, service, or domain.',
-            },
-          ]}
-        />
+- Use npm run check:routes with the local site running.
+- Keep the original lesson URLs. Ask before publishing.
+- Open the changed lesson at desktop and phone widths.
+- Report the route result and any check you could not perform.`}</CodeBlock>
+        <p>
+          Use the actual check for your project. Avoid repeating information the tool can read from package
+          files. Never include credentials.
+        </p>
       </section>
-    </>
+      <section>
+        <h2>Verify before editing</h2>
+        <p>
+          Start a fresh session in the folder where you intend to work. Compare the answer with the actual
+          files. In a non-code project, the check could be reconciling the totals in a report.
+        </p>
+        <CodeBlock title="Check the effective instructions">{`What is your working folder? Which instruction files apply here, and which more specific rule takes priority? List the verification step and the boundary for publishing. Do not change files.`}</CodeBlock>
+        <p>
+          If the answer looks wrong, check the folder, empty files, overrides and size limit. For teams that
+          also use Claude, see <Link href="/agent-files">shared instructions</Link>.
+        </p>
+      </section>
+    </Lesson>
   );
 }

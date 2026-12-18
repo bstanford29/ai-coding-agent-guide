@@ -14,10 +14,18 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!drawerOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape') {
+        close();
+        document.querySelector<HTMLButtonElement>('[aria-controls="mobile-navigation"]')?.focus();
+      }
     };
+    const desktop = window.matchMedia('(min-width: 48rem)');
+    desktop.addEventListener('change', close);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      desktop.removeEventListener('change', close);
+      window.removeEventListener('keydown', onKey);
+    };
   }, [drawerOpen, close]);
 
   // Scroll-lock body while drawer open
@@ -32,7 +40,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <TopNav onMenuClick={open} />
+      <TopNav isOpen={drawerOpen} onMenuClick={drawerOpen ? close : open} />
       <Sidebar isOpen={drawerOpen} onClose={close} />
 
       {/* Mobile backdrop */}
@@ -44,8 +52,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         />
       )}
 
-      {/* Main content — offset for top bar + sidebar on desktop */}
-      <main className="pt-[56px] md:pl-[280px] min-h-screen">
+      {/* Main content offset for top bar + sidebar on desktop */}
+      <main inert={drawerOpen} className="pt-[56px] md:pl-[280px] min-h-screen">
         <div className="max-w-[880px] mx-auto px-5 md:px-10 py-10 md:py-14">{children}</div>
       </main>
     </>

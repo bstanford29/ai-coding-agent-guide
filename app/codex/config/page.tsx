@@ -1,65 +1,97 @@
-import { PageHeader } from '@/components/page-header';
+import Link from 'next/link';
+import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
-import { CompareTable } from '@/components/compare-table';
 import { Callout } from '@/components/callout';
+import { CompareTable } from '@/components/compare-table';
 
 export const metadata = {
-  title: 'Codex config',
-  description: 'Codex config.toml basics for models, sandbox defaults, approvals, MCP, and fallback docs.',
+  title: 'Codex configuration',
+  description:
+    'Try a setting for one session first. A change to your personal configuration can affect every new project you open.',
 };
 
-export default function CodexConfigPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="B"
-        title="Codex config"
-        subtitle="Use config.toml for durable defaults. Keep it boring: model defaults, sandbox defaults, approval posture, MCP servers, and instruction-file fallbacks."
-        lastValidated="2026-05-07"
-      />
-
-      <section className="space-y-5">
-        <CodeBlock title="Conceptual config example">{`# ~/.codex/config.toml
-sandbox_mode = "workspace-write"
-approval_policy = "on-request"
-project_doc_fallback_filenames = ["TEAM_GUIDE.md"]
-
-[mcp_servers.openaiDeveloperDocs]
-url = "https://developers.openai.com/mcp"`}</CodeBlock>
-        <p className="text-sm text-[#bbb] leading-relaxed">
-          You can also add the OpenAI developer docs MCP server with{' '}
-          <code className="text-[color:var(--color-primary)]">codex mcp add openaiDeveloperDocs --url https://developers.openai.com/mcp</code>
-          . It is a read-only docs server, not an API credential bridge.
+    <Lesson
+      path="/codex/config"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={['Codex config', 'Codex commands', 'Codex approvals and sandbox', 'Codex permission modes']}
+      next={['/codex/mcp-connectors', 'Connect a public documentation source']}
+    >
+      <section>
+        <h2>Start with a session</h2>
+        <p>
+          In the desktop app, inspect permissions near the message box. In a compatible terminal session, open{' '}
+          <code>/permissions</code>. For a one-off inspection, run this from a trusted practice folder.
         </p>
-        <Callout variant="warn" title="Do not cargo-cult config">
-          Only set defaults you understand. A vague global config creates surprising behavior across every repo you
-          open.
-        </Callout>
+        <CodeBlock
+          kind="terminal"
+          title="Restrict ordinary writes for this session"
+        >{`codex --sandbox read-only --ask-for-approval on-request`}</CodeBlock>
+        <p>
+          Check the reported mode and active folder. Ordinary reads and allowed commands can still run.
+          Decline any request for broader access during inspection.
+        </p>
       </section>
-
-      <section className="mt-12">
+      <section>
+        <h2>Understand the two controls</h2>
         <CompareTable
-          leftHeader="Config area"
-          rightHeader="Decision to make"
+          heading="Setting"
+          leftHeader="Example"
+          rightHeader="Effect"
           rows={[
             {
-              label: 'Sandbox',
-              left: 'workspace-write vs read-only vs full access',
-              right: 'How much local authority should Codex have by default?',
+              label: 'sandbox_mode',
+              left: 'read-only',
+              right: 'Restricts ordinary writes. Commands can still see accessible files.',
             },
             {
-              label: 'Approvals',
-              left: 'on-request, untrusted, or never',
-              right: 'When should Codex pause and ask?',
+              label: 'sandbox_mode',
+              left: 'workspace-write',
+              right: 'Allows changes within designated writable locations. Inspect those locations first.',
             },
             {
-              label: 'MCP',
-              left: 'Server tables in config.toml',
-              right: 'Which external tools are worth durable setup?',
+              label: 'approval_policy',
+              left: 'on-request',
+              right:
+                'The tool can request approval for an action beyond its boundary. Already allowed actions can run without prompting.',
+            },
+            {
+              label: 'approval_policy',
+              left: 'never',
+              right:
+                'Requests for extra approval cannot be made. A blocked action can fail. This is unsuitable for learning approvals.',
             },
           ]}
         />
+        <p>
+          Older guides may suggest an approval policy that can prevent the client from starting. Follow{' '}
+          <DocLink name="Codex approvals and sandbox">OpenAI’s migration steps</DocLink>.{' '}
+          <strong>Project trust</strong> is a separate decision. Trusting a project can enable local
+          configuration. Only do that for a project you understand.
+        </p>
       </section>
-    </>
+      <section>
+        <h2>Optional personal default</h2>
+        <p>
+          If you regularly inspect projects, the following example is for the top level of{' '}
+          <code>~/.codex/config.toml</code>. A TOML file stores named settings. This affects your user account
+          across projects. Preserve the existing file. Change only the intended keys and avoid duplicate
+          entries.
+        </p>
+        <CodeBlock kind="file" title="Optional personal configuration">{`sandbox_mode = "read-only"
+approval_policy = "on-request"`}</CodeBlock>
+        <p>
+          Session options, project settings in trusted folders, named profiles and administrator restrictions
+          can change the result. Start a fresh session, confirm the effective mode and try a read-only
+          explanation. If you restore earlier settings, verify again in a new session.
+        </p>
+        <Callout title="What belongs where?">
+          Use <Link href="/codex/agents-md">AGENTS.md</Link> for how the team works. Use configuration for the
+          tool’s behavior. Keep credentials out of both.
+        </Callout>
+      </section>
+    </Lesson>
   );
 }

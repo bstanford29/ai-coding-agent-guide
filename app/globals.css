@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-primary: #75d6d6;
@@ -8,14 +8,14 @@
   --color-card: #161616;
   --color-border: #222222;
   --color-border-hover: #333333;
-  --color-text-secondary: #999999;
-  --color-text-muted: #666666;
+  --color-text-secondary: #b2b2b2;
+  --color-text-muted: #999999;
 
   /* Tier palette — one hue per tier, used by Sidebar + TierBadge + PageHeader */
-  --tier-a: #e2c275;     /* warm gold — Day 1 */
-  --tier-b: #9dc088;     /* sage — Week 2 */
-  --tier-c: #a89bd3;     /* muted lavender — Power user */
-  --tier-ref: #d6a78b;   /* terracotta — Reference */
+  --tier-a: #e2c275; /* warm gold — Day 1 */
+  --tier-b: #9dc088; /* sage — Week 2 */
+  --tier-c: #a89bd3; /* muted lavender — Power user */
+  --tier-ref: #d6a78b; /* terracotta — Reference */
 
   --font-body: var(--font-body), 'Inter', sans-serif;
   --font-display: var(--font-display), 'Space Grotesk', sans-serif;
@@ -32,7 +32,10 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--color-border);
-  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .glass-card:hover {
@@ -52,16 +55,22 @@
 }
 
 @keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 /* ─── Scroll Reveal ─── */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.visible {
@@ -69,14 +78,28 @@
   transform: translateY(0);
 }
 
-.reveal-d1 { transition-delay: 0.1s; }
-.reveal-d2 { transition-delay: 0.2s; }
-.reveal-d3 { transition-delay: 0.3s; }
-.reveal-d4 { transition-delay: 0.4s; }
+.reveal-d1 {
+  transition-delay: 0.1s;
+}
+.reveal-d2 {
+  transition-delay: 0.2s;
+}
+.reveal-d3 {
+  transition-delay: 0.3s;
+}
+.reveal-d4 {
+  transition-delay: 0.4s;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-text-mask { animation: none; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-text-mask {
+    animation: none;
+  }
 }
 
 /* ─── Grain overlay ─── */
@@ -92,10 +115,386 @@ body::after {
   background-size: 256px 256px;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
   border-radius: 3px;
+}
+
+/* Keep long file paths, commands and prompts readable inside the narrow article column. */
+html {
+  scroll-padding-top: 80px;
+}
+body {
+  font-family: var(--font-body), sans-serif;
+}
+main {
+  overflow-wrap: anywhere;
+}
+main > div {
+  container-type: inline-size;
+}
+main :where(code, pre) {
+  font-family: var(--font-mono), monospace;
+}
+main :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+.lesson {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: #c5c5c5;
+}
+.lesson > section + section {
+  margin-top: 2.65rem;
+}
+.lesson :where(section, details) > :where(p, ol, ul, figure, details) {
+  margin: 0.85rem 0;
+}
+.lesson :where(section, details) > :where(ol, ul) {
+  padding-left: 1.35rem;
+}
+.lesson :where(section, details) > ol {
+  list-style-type: decimal;
+}
+.lesson :where(section, details) > ul {
+  list-style-type: disc;
+}
+.lesson :where(section, details) > :where(ul, ol) > li + li {
+  margin-top: 0.55rem;
+}
+.lesson li::marker {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.lesson :where(section, details) > :where(h2, h3),
+.guide-heading {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  color: #fafafa;
+  margin: 0 0 0.8rem;
+}
+.lesson :where(section, details) > h3 {
+  font-size: 1.12rem;
+  margin-top: 1.4rem;
+}
+.lesson strong {
+  color: #f6f6f6;
+  font-weight: 600;
+}
+.lesson :where(p, li, th, td, summary) code,
+.inline-code {
+  font-size: 0.91em;
+  color: var(--color-primary-light);
+}
+.guide-link,
+.lesson :where(p, li, td, details) a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+.guide-link:hover,
+.lesson :where(p, li, td, details) a:hover {
+  color: white;
+}
+.eyebrow,
+.sample-bar span {
+  color: var(--color-primary);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.71rem;
+  letter-spacing: 0.09em;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.sources {
+  font-size: 0.89rem;
+}
+.sources .eyebrow {
+  color: #aaa;
+  margin-bottom: 0.7rem;
+}
+.lesson details {
+  border-top: 1px solid #303030;
+  padding: 0.15rem 0 0.35rem;
+}
+.lesson details + details {
+  margin-top: 0;
+}
+.lesson summary {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 1.04rem;
+  cursor: pointer;
+  padding: 0.7rem 0;
+  color: #f2f2f2;
+}
+.lesson summary::marker {
+  color: var(--color-primary);
+}
+.lesson summary:hover {
+  color: var(--color-primary-light);
+}
+.sample {
+  margin: 1.1rem 0;
+  border: 1px solid #323232;
+  background: #0a0a0a;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.sample-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  background: #151515;
+  border-bottom: 1px solid #303030;
+  padding: 0.4rem 0.6rem 0.4rem 1rem;
+  min-height: 46px;
+}
+.sample-bar > div {
+  display: flex;
+  gap: 0.15rem 0.8rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  line-height: 1.4;
+}
+.sample .sample-bar strong {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #c4c4c4;
+}
+.sample-bar button {
+  flex-shrink: 0;
+  min-height: 36px;
+  color: var(--color-primary-light);
+  cursor: pointer;
+  border: 1px solid #435656;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  border-radius: 7px;
+  background: var(--color-primary-dim);
+}
+.sample-bar button:hover {
+  border-color: var(--color-primary);
+}
+.feedback:not(:empty) {
+  color: var(--tier-a);
+  font-size: 0.86rem;
+  padding: 0.65rem 1rem 0;
+}
+.sample pre {
+  padding: 1.1rem;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 0.875rem;
+  color: #e1e6e6;
+  tab-size: 2;
+}
+.sample .prompt-text {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.comparison {
+  margin: 1.3rem 0;
+  overflow: hidden;
+  font-size: 0.91rem;
+  line-height: 1.58;
+}
+.comparison table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+}
+.comparison tr + tr,
+.comparison thead {
+  border-bottom: 1px solid #2f2f2f;
+}
+.comparison tr {
+  border-top: 1px solid #2f2f2f;
+}
+.comparison tr:first-child,
+.comparison tr:last-child {
+  border-bottom: 0;
+}
+.comparison tr:first-child {
+  border-top: 0;
+}
+.comparison :where(th, td) {
+  vertical-align: top;
+  padding: 0.9rem 1rem;
+}
+.comparison th {
+  width: 23%;
+  color: #efefef;
+  font-weight: 600;
+}
+.comparison thead th {
+  background: #191d1d;
+  color: var(--color-primary-light);
+  font-size: 0.83rem;
+}
+.comparison thead th:not(:first-child) {
+  width: 38.5%;
+}
+.comparison td {
+  border-left: 1px solid #2d2d2d;
+}
+@container (max-width:670px) {
+  .comparison table,
+  .comparison tbody,
+  .comparison tr,
+  .comparison tbody th,
+  .comparison td {
+    width: 100%;
+    display: block;
+  }
+  .comparison thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .comparison tr {
+    padding: 1rem;
+  }
+  .comparison th,
+  .comparison td {
+    border: none;
+    padding: 0;
+  }
+  .comparison td {
+    margin-top: 0.5rem;
+  }
+  .comparison td::before {
+    display: block;
+    content: attr(data-title);
+    color: var(--color-primary);
+    font-weight: 550;
+    font-size: 0.78rem;
+  }
+  .comparison tbody th {
+    font-size: 1rem;
+  }
+}
+@media (pointer: coarse) {
+  .sample-bar button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glass-card:hover {
+    transform: none;
+  }
+}
+
+.practice-paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--radius-md);
+  margin: 1.4rem 0;
+}
+.practice-paths > div {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.practice-paths > div + div {
+  border-left: 1px solid #333;
+}
+.practice-paths h3 {
+  color: white;
+  font:
+    700 1.15rem/1.22 var(--font-display),
+    sans-serif;
+}
+.practice-paths p {
+  font-size: 0.925rem;
+  line-height: 1.6;
+}
+.practice-paths p:last-child {
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+.brief-table {
+  margin: 1.1rem 0;
+}
+.brief-table table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #d4d4d4;
+}
+.brief-table caption {
+  color: white;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.6rem 0;
+}
+.brief-table :where(th, td) {
+  padding: 0.75rem 0.6rem;
+  border-bottom: 1px solid #303333;
+  vertical-align: top;
+}
+.brief-table tr > :first-child {
+  padding-left: 0;
+}
+.brief-table tr > :last-child {
+  text-align: right;
+  padding-right: 0;
+}
+.brief-table thead th {
+  color: var(--color-primary);
+  font-size: 0.84rem;
+  font-weight: 550;
+}
+.brief-table tbody th {
+  font-weight: 500;
+  color: #f3f3f3;
+}
+@container (max-width:580px) {
+  .practice-paths {
+    grid-template-columns: 1fr;
+  }
+  .practice-paths > div + div {
+    border-left: none;
+    border-top: 1px solid #333;
+  }
+  .brief-table table {
+    font-size: 0.815rem;
+  }
+  .brief-table :where(th, td) {
+    padding: 0.65rem 0.25rem;
+  }
+  .brief-table tr > :first-child {
+    width: 34%;
+  }
+  .brief-table tr > :nth-child(2) {
+    width: 30%;
+  }
+  .brief-table tr > :last-child {
+    width: 13%;
+  }
+  .brief-table thead th {
+    font-size: 0.775rem;
+  }
 }

@@ -1,63 +1,76 @@
 import Link from 'next/link';
-import { PageHeader } from '@/components/page-header';
+import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
-import { Callout } from '@/components/callout';
-import { CodexCliMockup, CodexPrReviewMockup } from '@/components/codex-mockups';
+import { draftPrompt, filePrompt, inspectPrompt, editPrompt } from '@/lib/practice';
 
 export const metadata = {
-  title: 'First Codex session',
-  description: 'A first Codex walkthrough: inspect, plan, edit, test, and review the diff.',
+  title: 'Your first Codex session',
+  description:
+    'Split inspection and editing into separate requests. Your pause between them is where you decide whether the plan is right.',
 };
 
-export default function CodexFirstSessionPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="A"
-        title="Your first Codex session"
-        subtitle="Keep the first task small: read the repo, propose a plan, make one edit, run one check, review the diff."
-        lastValidated="2026-05-07"
-      />
-
-      <section className="space-y-5">
-        <CodeBlock title="Copy-paste prompt">{`Read the app routes and explain where the navigation is defined.
-Then make one small copy update, run the relevant checks, and show me the diff before I accept it.`}</CodeBlock>
-        <CodexCliMockup />
+    <Lesson
+      path="/codex/first-session"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={[
+        'Codex best practices',
+        'Prompting',
+        'Codex permission modes',
+        'Codex approvals and sandbox',
+        'Codex environments',
+        'Codex code review',
+      ]}
+      next={['/codex/app', 'Find the folder and review changes in the app']}
+    >
+      <section>
+        <h2>1. Look first, then stop</h2>
+        <p>
+          In ChatGPT desktop select <strong>Codex</strong> and <strong>This computer</strong>. Use an empty{' '}
+          <strong>Agent practice</strong> folder. Read{' '}
+          <Link href="/codex/approvals-sandbox">what approval requests cover</Link>. In-folder edits can
+          happen without asking, so check the file list before you begin.
+        </p>
+        <CodeBlock title="Inspect the supplied notes">{draftPrompt}</CodeBlock>
+        <p>
+          Check that line [5] stayed open and that the booking has no owner. Ask for a correction in the
+          conversation if needed. Stop if Codex already changed anything.
+        </p>
       </section>
-
-      <section className="mt-12">
-        <div className="glass-card rounded-[var(--radius-lg)] overflow-hidden">
-          <Step n="1" title="Read first" body="Ask Codex to summarize the relevant files before editing." />
-          <Step n="2" title="Plan next" body="Make it state the files it intends to touch." />
-          <Step n="3" title="Edit one thing" body="Start with a low-risk copy or test change." />
-          <Step n="4" title="Verify" body="Run lint, build, or the smallest relevant test." />
-          <Step n="5" title="Review diff" body="Accept only after you understand the behavior change." />
-        </div>
+      <section>
+        <h2>2. Authorize one output</h2>
+        <p>
+          Continue only after checking the draft. If you started in a read-only session, keep it read-only
+          until you deliberately choose a writable practice environment. Transfer the checked draft and source
+          notes if you switch chats.
+        </p>
+        <CodeBlock title="Make the brief">{filePrompt}</CodeBlock>
+        <p>
+          Review the list of changes. Local edits can already be on disk when the diff appears. A new file in
+          an ordinary folder might not have a Git comparison. Open it in the browser either way.
+        </p>
+        <p>
+          Compare the brief with the <Link href="/day-1-wins#answer">three expected actions</Link>. Check that
+          no one invented a second deadline or approved the launch. If something else changed, stop and
+          inspect before trying to undo anything.
+        </p>
       </section>
-
-      <CodexPrReviewMockup />
-
-      <Callout variant="warn" title="Do not start with a vague big task">
-        A first session is not the time for &quot;refactor the app.&quot; Use one route, one component, one test, or one bug.
-      </Callout>
-
-      <section className="mt-14 pt-8 border-t border-[var(--color-border)]">
-        <Link href="/codex/agents-md" className="font-[family-name:var(--font-display)] font-bold text-lg text-white hover:text-[color:var(--color-primary)] transition-colors">
-          Add AGENTS.md next &rarr;
-        </Link>
+      <section>
+        <h2>3. Try a small code edit when ready</h2>
+        <p>
+          Use a trusted project that already has an empty-list message and a test. Review pre-existing changes
+          first.
+        </p>
+        <CodeBlock title="Inspect the existing behavior">{inspectPrompt}</CodeBlock>
+        <p>Read the file path and the proposed check. Only send this if both match your intention.</p>
+        <CodeBlock title="Change the message">{editPrompt}</CodeBlock>
+        <p>
+          A passing test proves only what it covered. Look at the empty list too. Save recurring project
+          instructions for later.
+        </p>
       </section>
-    </>
-  );
-}
-
-function Step({ n, title, body }: { n: string; title: string; body: string }) {
-  return (
-    <div className="grid grid-cols-[52px_minmax(0,1fr)] gap-3 px-4 py-3 border-b border-[var(--color-border)] last:border-b-0">
-      <div className="font-[family-name:var(--font-mono)] text-[10px] text-[color:var(--color-primary)]">0{n}</div>
-      <div>
-        <div className="font-semibold text-white text-sm">{title}</div>
-        <div className="text-[#888] text-sm leading-relaxed">{body}</div>
-      </div>
-    </div>
+    </Lesson>
   );
 }

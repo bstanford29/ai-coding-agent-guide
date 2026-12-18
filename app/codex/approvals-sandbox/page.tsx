@@ -1,76 +1,105 @@
-import { PageHeader } from '@/components/page-header';
-import { CompareTable } from '@/components/compare-table';
-import { Callout } from '@/components/callout';
+import Link from 'next/link';
+import { Lesson, DocLink } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
+import { Callout } from '@/components/callout';
+import { CompareTable } from '@/components/compare-table';
 
 export const metadata = {
-  title: 'Codex approvals and sandbox',
-  description: 'Use Codex approval and sandbox settings safely.',
+  title: 'What can Codex change?',
+  description:
+    'Before the first prompt, check where Codex can write, which actions need approval and who reviews those requests.',
 };
 
-export default function CodexApprovalsSandboxPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="A"
-        title="Approvals and sandbox"
-        subtitle="The safety model is simple: what can Codex read, where can it write, and when must it ask?"
-        lastValidated="2026-05-07"
-      />
-
-      <section className="space-y-5">
+    <Lesson
+      path="/codex/approvals-sandbox"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={[
+        'Codex approvals and sandbox',
+        'Codex permission modes',
+        'Codex auto-review',
+        'Codex sandbox',
+        'Codex commands',
+      ]}
+      next={['/codex/first-session', 'Inspect a draft before authorizing a file']}
+    >
+      <section>
+        <h2>Who handles requests?</h2>
+        <p>
+          In ChatGPT desktop, open the permissions control below the message box. Your previous choice and
+          workplace policy matter. With neither in effect, Codex can default to{' '}
+          <strong>Approve for me</strong>.
+        </p>
         <CompareTable
-          leftHeader="Sandbox mode"
-          rightHeader="Use it for"
+          heading="Setting"
+          leftHeader="What it means"
+          rightHeader="What to check"
           rows={[
             {
-              label: 'read-only',
-              left: 'Inspect files without editing.',
-              right: 'Architecture reviews, onboarding, risk scans, or asking questions.',
+              label: 'Ask for approval',
+              left: 'You review requests that need approval.',
+              right: 'Ordinary edits inside the workspace can still happen without a prompt.',
             },
             {
-              label: 'workspace-write',
-              left: 'Read and edit inside the workspace.',
-              right: 'Normal local implementation work.',
+              label: 'Approve for me',
+              left: 'A separate AI reviewer handles eligible approval requests.',
+              right:
+                'In a standard setup it uses the same writable workspace as Ask for approval. Review the changes yourself.',
             },
             {
-              label: 'danger-full-access',
-              left: 'No sandbox boundary.',
-              right: 'Rare cases where you deliberately want full machine access.',
+              label: 'Custom or managed',
+              left: 'Your organization or a selected profile may restrict the available choices.',
+              right:
+                'Read the active file and network rules. Ask the owner if you need a different boundary.',
             },
           ]}
         />
-
-        <CompareTable
-          leftHeader="Approval policy"
-          rightHeader="Meaning"
-          rows={[
-            {
-              label: 'untrusted',
-              left: 'Ask before commands outside trusted reads.',
-              right: 'Good when you are learning what commands Codex wants to run.',
-            },
-            {
-              label: 'on-request',
-              left: 'Work inside sandbox and ask for boundary-crossing actions.',
-              right: 'Best balance for most local coding.',
-            },
-            {
-              label: 'never',
-              left: 'Do not pause for approval prompts.',
-              right: 'Only use for carefully constrained automation.',
-            },
-          ]}
-        />
-      </section>
-
-      <section className="mt-12">
-        <CodeBlock title="Lower-risk local default">{`codex --sandbox workspace-write --ask-for-approval on-request`}</CodeBlock>
-        <Callout variant="warn" title="Avoid full access by habit">
-          Full access removes the filesystem and network boundaries. If a guide prompt needs full access, rewrite the
-          prompt or use a narrower writable root first.
+        <Callout variant="warn" title="Start small">
+          A sandbox limits what commands can access. An approval setting determines which requests go to a
+          reviewer. Neither replaces a check of the actual folder and finished work.
         </Callout>
       </section>
-    </>
+      <section>
+        <h2>Practice with one file</h2>
+        <p>
+          Open an empty <strong>Agent practice</strong> folder on <strong>This computer</strong>. Ask for a
+          draft in chat first. Only then request <code>brief.html</code>.
+        </p>
+        <ul>
+          <li>
+            <strong>Expected</strong> · You can see a change inside the selected folder. Check the file
+            itself.
+          </li>
+          <li>
+            <strong>Unexpected</strong> · A request to install software, use the network or write elsewhere.
+            Decline it. Check what has already run.
+          </li>
+          <li>
+            <strong>Unclear</strong> · Stop. Ask for a description of the exact action and its purpose before
+            going further.
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Terminal option for inspection</h2>
+        <p>
+          In a trusted practice directory, start with writes restricted. Commands allowed by the sandbox can
+          run and read accessible files. Decline requests to widen access. Switch to a deliberately writable
+          session only when you want a file change.
+        </p>
+        <CodeBlock
+          kind="terminal"
+          title="Inspect without ordinary workspace writes"
+        >{`codex --sandbox read-only --ask-for-approval on-request`}</CodeBlock>
+        <p>
+          Use <code>/permissions</code> where offered. An old approval setting can prevent startup. Follow{' '}
+          <DocLink name="Codex approvals and sandbox">OpenAI’s migration instructions</DocLink> to remove it.
+          Whether you trust a project is a separate choice. See{' '}
+          <Link href="/codex/config">configuration examples</Link> before editing shared defaults.
+        </p>
+      </section>
+    </Lesson>
   );
 }

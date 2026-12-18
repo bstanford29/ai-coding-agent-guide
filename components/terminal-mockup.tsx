@@ -18,7 +18,7 @@ export function TerminalMockup({
             <span className="w-2.5 h-2.5 rounded-full bg-[#3a3a3a]" />
           </div>
           {title && (
-            <span className="font-[family-name:var(--font-mono)] text-[11px] text-[#666] tracking-[0.05em] ml-2">
+            <span className="font-[family-name:var(--font-mono)] text-[11px] text-[#999] tracking-[0.05em] ml-2">
               {title}
             </span>
           )}
@@ -28,7 +28,7 @@ export function TerminalMockup({
           {children}
         </div>
       </div>
-      <figcaption className="font-[family-name:var(--font-mono)] text-[11px] text-[#666] mt-2 px-1">
+      <figcaption className="font-[family-name:var(--font-mono)] text-[12px] leading-relaxed text-[#aaa] mt-2 px-1">
         {caption}
       </figcaption>
     </figure>
@@ -52,9 +52,9 @@ export function TermLine({
     <div
       className={[
         'whitespace-pre-wrap',
-        muted ? 'text-[#666]' : '',
+        muted ? 'text-[#999]' : '',
         accent ? 'text-[color:var(--color-primary)]' : '',
-        italic ? 'italic text-[#777]' : '',
+        italic ? 'italic text-[#999]' : '',
       ].join(' ')}
     >
       {children}
@@ -93,7 +93,7 @@ export function TermMenu({
   return (
     <div className="my-3 rounded border border-[#2a2a2a] bg-[#111] shadow-lg max-w-[440px]">
       {header && (
-        <div className="px-3 py-1.5 border-b border-[#1f1f1f] text-[10px] uppercase tracking-[0.1em] text-[#555]">
+        <div className="px-3 py-1.5 border-b border-[#1f1f1f] text-[10px] uppercase tracking-[0.1em] text-[#999]">
           {header}
         </div>
       )}
@@ -107,7 +107,7 @@ export function TermMenu({
             ].join(' ')}
           >
             <span className="truncate">{item.label}</span>
-            {item.hint && <span className="text-[10px] text-[#666] shrink-0">{item.hint}</span>}
+            {item.hint && <span className="text-[10px] text-[#999] shrink-0">{item.hint}</span>}
           </li>
         ))}
       </ul>

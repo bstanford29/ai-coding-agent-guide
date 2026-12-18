@@ -1,74 +1,80 @@
 import Link from 'next/link';
-import { PageHeader } from '@/components/page-header';
+import { Lesson } from '@/components/lesson';
 import { CodeBlock } from '@/components/code-block';
-import { CompareTable } from '@/components/compare-table';
-import { Callout } from '@/components/callout';
 import { CodexCliMockup } from '@/components/codex-mockups';
+import { editPrompt } from '@/lib/practice';
 
 export const metadata = {
-  title: 'Codex CLI',
-  description: 'Codex CLI basics: local repo context, approvals, sandboxing, MCP, web search, and review.',
+  title: 'Codex in the terminal',
+  description:
+    'Use the command line for a small local task with a clear check. Start by identifying the folder and reviewing permissions.',
 };
 
-export default function CodexCliPage() {
+export default function Page() {
   return (
-    <>
-      <PageHeader
-        tier="A"
-        title="Codex CLI"
-        subtitle="Run Codex locally in your terminal. It can inspect, edit, run commands, review code, use MCP, and launch cloud tasks from the selected directory."
-        lastValidated="2026-05-07"
-      />
-
-      <CodexCliMockup />
-
-      <section className="mt-12 space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-xl text-white">Three commands to know</h2>
-        <CodeBlock title="Daily CLI loop">{`codex
-codex --search "what changed in Next.js app routing?"
-codex mcp --help`}</CodeBlock>
-        <p className="text-[#bbb] leading-relaxed">
-          Launch from the project root. Codex reads the current directory, discovers instructions such as
-          <code> AGENTS.md</code>, and uses your sandbox and approval policy to decide what requires confirmation.
+    <Lesson
+      path="/codex/cli"
+      {...metadata}
+      reviewed="2026-12-18"
+      sources={[
+        'Codex commands',
+        'Codex best practices',
+        'Codex permission modes',
+        'Codex CLI',
+        'Codex approvals and sandbox',
+        'Codex code review',
+      ]}
+      next={['/codex/ide', 'Use Codex beside your code']}
+    >
+      <section>
+        <h2>Inspect a trusted project</h2>
+        <p>
+          Follow the <Link href="/codex/install">terminal setup</Link> if needed. Open a trusted sample
+          repository. Check the current folder. Use a project with an existing test suite for this example.
+        </p>
+        <CodeBlock
+          kind="terminal"
+          title="Start an inspection session"
+        >{`codex --sandbox read-only --ask-for-approval on-request`}</CodeBlock>
+        <p>
+          Inside Codex, use <code>/status</code> to inspect your session and <code>/permissions</code> to
+          check access. Decline requests for extra access while inspecting. Type <code>/</code> to see
+          commands available here.
+        </p>
+        <CodeBlock title="Find the test">{`Read the project instructions and test configuration. Which existing check covers the empty list? Cite the file and explain what the test checks. Do not run commands that change files. Stop before making edits.`}</CodeBlock>
+        <p>
+          Read the cited file. If the target is unclear, use <code>/plan</code> to narrow it. If there is no
+          test, decide what evidence you need first.
         </p>
       </section>
-
-      <section className="mt-12">
-        <CompareTable
-          leftHeader="Mode"
-          rightHeader="Practical meaning"
-          rows={[
-            {
-              label: 'Read-only',
-              left: 'Codex can inspect files.',
-              right: 'Use for audits, explanations, and risk review before edits.',
-            },
-            {
-              label: 'Workspace-write',
-              left: 'Codex can edit within the workspace and run routine local commands.',
-              right: 'Best default for local implementation work with approvals for wider access.',
-            },
-            {
-              label: 'Danger full access',
-              left: 'No filesystem or network boundary.',
-              right: 'Avoid for normal guide workflows; it is only appropriate when you intentionally want full access.',
-            },
-          ]}
-        />
+      <section>
+        <h2>Allow one change and inspect the proof</h2>
+        <p>
+          Once you understand the task, use a writable practice session for the intended project. Recheck the
+          folder and any existing changes. Send the prompt only if the message and test exist.
+        </p>
+        <CodeBlock title="Make one text change">{editPrompt}</CodeBlock>
+        <p>
+          Open the changed file. Use <code>/review</code> to check the right set of changes. Compare the test
+          command with the file it exercised. Open the running app when possible.
+        </p>
+        <details>
+          <summary>Worked example · One failing test</summary>
+          <CodexCliMockup />
+          <p>
+            The same test file appears in the edit and the passing result. One successful run alone cannot
+            rule out an intermittent failure. Repeat the relevant check under the conditions that exposed it.
+          </p>
+        </details>
       </section>
-
-      <section className="mt-12">
-        <Callout variant="warn" title="Approval hygiene">
-          Keep prompts scoped. A good approval decision is easy because the requested edit or command is small enough
-          to review. If Codex asks for broad access and you do not understand why, stop and narrow the task.
-        </Callout>
+      <section>
+        <h2>Return to the right conversation</h2>
+        <p>
+          After exiting, <code>codex resume</code> can reopen a previous chat. Check which folder and changes
+          still exist before resuming. <code>--search</code> requests live web search. Skip it when your
+          evidence is already in the project. No external connector is needed here.
+        </p>
       </section>
-
-      <section className="mt-14 pt-8 border-t border-[var(--color-border)]">
-        <Link href="/codex/approvals-sandbox" className="font-[family-name:var(--font-display)] font-bold text-lg text-white hover:text-[color:var(--color-primary)] transition-colors">
-          Approvals and sandbox &rarr;
-        </Link>
-      </section>
-    </>
+    </Lesson>
   );
 }
